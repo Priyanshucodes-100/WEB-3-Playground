@@ -31,14 +31,6 @@
       }
     }
   },
-  "Statevariable.sol": {
-    "__sources__": {
-      "Statevariable.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract MyContract {\r\n    // State variables\r\n    uint256 public myNumber; // Public state variable\r\n    address private owner;    // Private state variable\r\n\r\n    // Constructor function\r\n    constructor() {\r\n        myNumber = 42;\r\n        owner = msg.sender;\r\n    }\r\n\r\n    // Function to update the state variable\r\n    function setMyNumber(uint256 newValue) public {\r\n        require(msg.sender == owner, \"Only the owner can set the number\");\r\n        myNumber = newValue;\r\n    }\r\n\r\n    // Function to get the state variable\r\n    function getMyNumber() public view returns (uint256) {\r\n        return myNumber;\r\n    }\r\n}\r\n\r\n//1.when you define variable after contract they asre state variables.they actually get stored in the blockchain.\r\n//2.Variables defined inside a function are called local variables and can only execute when we call a function .it will act as memory and will not store on blockchain",
-        "file": "Statevariable.sol"
-      }
-    }
-  },
   "localvariable.sol": {
     "__sources__": {
       "localvariable.sol": {
@@ -143,14 +135,6 @@
       }
     }
   },
-  "view.sol": {
-    "__sources__": {
-      "view.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract View{\r\n\r\n    uint256 public Num1 =5;\r\n    uint256 public Num2 =7;\r\n\r\n    function getdata()public returns (uint256 product, uint256 total, uint256 diff){\r\n\r\n        Num1 += 5;\r\n        \r\n        Num2 += 7;\r\n\r\n        product = Num1*Num2;\r\n        total = Num1+Num2;\r\n        diff = Num1-Num2;\r\n    }\r\n}\r\n\r\n//if we want to do any changes in state variable we cant use view\r\n//if we want to see the state variable we can use view .\r\n//view are free to be called without creating a transaction, and they do not consume gas when called from outside the contract.\r\n//view -> function can read blockchain state but cannot modify it.\r\n\r\n",
-        "file": "view.sol"
-      }
-    }
-  },
   "Revert.sol": {
     "__sources__": {
       "Revert.sol": {
@@ -207,11 +191,27 @@
       }
     }
   },
-  "Enum.sol": {
+  "view.sol": {
     "__sources__": {
-      "Enum.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Enum{\r\n    enum Status{\r\n        pending,\r\n        shipped,\r\n        accept,\r\n        reject,\r\n        canceled\r\n    }\r\n    \r\n    //default value is the first element listed in\r\n    //definition of the type,in this case \"pending\"\r\n\r\n    Status public status;\r\n\r\n    //returns uint\r\n    //pending - 0\r\n    //shipped -1\r\n    //accepted -2\r\n    //reject -3\r\n    //canceled -4\r\n\r\n    function get()public view returns(Status){\r\n        return status;\r\n    }\r\n\r\n    //update status by passing uint into input\r\n    function set(Status _status) public {\r\n        status = _status;\r\n    }\r\n\r\n    //you can update to a specific enum like this\r\n    function cancel() public{\r\n        status = Status.canceled;\r\n    }\r\n\r\n    //delete resets the enum to its first value, 0\r\n    function reset() public {\r\n        delete status;\r\n    }\r\n\r\n\r\n}",
-        "file": "Enum.sol"
+      "view.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract View{\r\n\r\n    uint256 public Num1 =5;\r\n    uint256 public Num2 =7;\r\n\r\n    function getdata()public returns (uint256 product, uint256 total, uint256 diff){\r\n\r\n        Num1 += 5;\r\n        \r\n        Num2 += 7;\r\n\r\n        product = Num1*Num2;\r\n        total = Num1+Num2;\r\n        diff = Num1-Num2;\r\n    }\r\n}\r\n\r\n//if we want to do any changes in state variable we cant use view\r\n//if we want to see the state variable we can use view .\r\n//view are free to be called without creating a transaction, and they do not consume gas when called from outside the contract.\r\n//view -> function can read blockchain state but cannot modify it.\r\n\r\n",
+        "file": "view.sol"
+      }
+    }
+  },
+  "Statevariable.sol": {
+    "__sources__": {
+      "Statevariable.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract MyContract {\r\n    // State variables\r\n    uint256 public myNumber; // Public state variable\r\n    address private owner;    // Private state variable\r\n\r\n    // Constructor function\r\n    constructor() {\r\n        myNumber = 42;\r\n        owner = msg.sender;\r\n    }\r\n\r\n    // Function to update the state variable\r\n    function setMyNumber(uint256 newValue) public {\r\n        require(msg.sender == owner, \"Only the owner can set the number\");\r\n        myNumber = newValue;\r\n    }\r\n\r\n    // Function to get the state variable\r\n    function getMyNumber() public view returns (uint256) {\r\n        return myNumber;\r\n    }\r\n}\r\n\r\n//1.when you define variable after contract they asre state variables.they actually get stored in the blockchain.\r\n//2.Variables defined inside a function are called local variables and can only execute when we call a function .it will act as memory and will not store on blockchain",
+        "file": "Statevariable.sol"
+      }
+    }
+  },
+  "Importenum.sol": {
+    "__sources__": {
+      "Importenum.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\nenum Status {\r\n    Pending,\r\n    Shipped,\r\n    Accepted,\r\n    Rejected,\r\n    Canceled\r\n}\r\n\r\ncontract EnumExample {\r\n    Status public status;\r\n}",
+        "file": "Importenum.sol"
       }
     }
   }

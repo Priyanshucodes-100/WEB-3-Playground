@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "status",
+				"outputs": [
+					{
+						"internalType": "enum Status",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Importenum.sol": "EnumExample"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Importenum.sol": {
+			"keccak256": "0x8c3d3fac4a48595d575e2d4b5b6c3e645c1a5bdbfc63e22dc2c17d50fbb01c61",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b2d831f24b4392b91eeadd8f5830158a6573afef6ab8ef0ae7b170609d792762",
+				"dweb:/ipfs/QmWTM7oJchsYTa18wcSNbu37LGYX1CHFUiSRFr5WcPgUGz"
+			]
+		}
+	},
+	"version": 1
+}

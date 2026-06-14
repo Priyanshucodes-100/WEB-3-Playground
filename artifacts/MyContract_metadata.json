@@ -65,7 +65,7 @@
 		"compilationTarget": {
 			"Statevariable.sol": "MyContract"
 		},
-		"evmVersion": "osaka",
+		"evmVersion": "paris",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
