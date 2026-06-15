@@ -223,11 +223,11 @@
       }
     }
   },
-  "solidity practice/Struct.sol": {
+  "solidity practice/Importstruct.sol": {
     "__sources__": {
-      "solidity practice/Struct.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Structexample{\r\n\r\n    //define a struct named 'Person'\r\n\r\n    struct Person {\r\n\r\n        string name;\r\n        uint256 age;\r\n    }\r\n\r\n    Person public myPerson;\r\n\r\n    function set(string memory _name, uint256 _age) public {\r\n        myPerson = Person(_name, _age);\r\n    }\r\n\r\n    function get()public view returns (string memory, uint256){\r\n        return (myPerson.name, myPerson.age);\r\n    }\r\n}\r\n",
-        "file": "solidity practice/Struct.sol"
+      "solidity practice/Importstruct.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\ncontract Main {\r\n\r\n    struct Person {\r\n        string name;\r\n        uint256 age;\r\n    }\r\n\r\n    Person public myPerson;\r\n\r\n    function setPerson(string memory _name, uint256 _age) public {\r\n        myPerson = Person(_name, _age);\r\n    }\r\n\r\n    function getPerson() public view returns (string memory, uint256) {\r\n        return (myPerson.name, myPerson.age);\r\n    }\r\n}",
+        "file": "solidity practice/Importstruct.sol"
       }
     }
   }

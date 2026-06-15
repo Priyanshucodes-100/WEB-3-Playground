@@ -10,14 +10,14 @@ contract Structexample{
         string name;
         uint256 age;
     }
-
     Person public myPerson;
 
-    function set(string memory _name, uint256 _age) public {
+
+    function setPerson(string memory _name, uint256 _age) public {
         myPerson = Person(_name, _age);
     }
 
-    function get()public view returns (string memory, uint256){
+    function getPerson()public view returns (string memory, uint256){
         return (myPerson.name, myPerson.age);
     }
 }

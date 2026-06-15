@@ -7,7 +7,7 @@
 		"abi": [
 			{
 				"inputs": [],
-				"name": "get",
+				"name": "getPerson",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -54,7 +54,7 @@
 						"type": "uint256"
 					}
 				],
-				"name": "set",
+				"name": "setPerson",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
@@ -88,11 +88,11 @@
 	},
 	"sources": {
 		"solidity practice/Struct.sol": {
-			"keccak256": "0xbfabb88d167f5872f7aa02702553972fac8ff6109ffb28d07914f3e507d753cb",
+			"keccak256": "0x0f094e8a755a8234b218383431c24782c63d57cd896aa850979646abddf47e95",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://430596e547ebe561756224f9f52de164fb05585aa1c1e1488f54ffc0384323a9",
-				"dweb:/ipfs/QmPxiK591N1uAyTSsinPrAsQcCwQSMYZHH8WDGfNnc5oK8"
+				"bzz-raw://228eff2fc0aea18bde81bacd83f0db095077f95a3f8a0876dbc37eb4461daa4a",
+				"dweb:/ipfs/QmWp4YKZ5fEwwb4UHYah1pdXsYqstqyA682mdpwXv1PHiL"
 			]
 		}
 	},
