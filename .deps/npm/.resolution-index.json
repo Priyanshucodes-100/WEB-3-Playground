@@ -103,14 +103,6 @@
       }
     }
   },
-  "While.sol": {
-    "__sources__": {
-      "While.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract While{\r\n\r\n    uint256[] data;\r\n    uint8 k =0;\r\n\r\n    function loop()public returns (uint256 [] memory){\r\n        while (k<5) \r\n    {\r\n        k++;\r\n        data.push(k);\r\n    }\r\n    return data;\r\n}\r\n}",
-        "file": "While.sol"
-      }
-    }
-  },
   "Dowhile.sol": {
     "__sources__": {
       "Dowhile.sol": {
@@ -167,14 +159,6 @@
       }
     }
   },
-  "array.sol": {
-    "__sources__": {
-      "array.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Array{\r\n    // Several ways to initialize an array\r\n\r\n    uint[] public arr;\r\n    uint[] public arr2 =[1,2,3];\r\n    //fixed sized array, all elements initialize to 0\r\n    uint[10] public myFixedsizearr;\r\n\r\n    function get(uint i) public view returns (uint){\r\n        return arr[i];\r\n\r\n    }\r\n\r\n    //solidity can return the entire array.\r\n    //but this function should be avoided for\r\n    //array that can grow indefinitely in length.\r\n\r\n    function getArr() public view returns (uint[] memory){\r\n        return arr;\r\n    }\r\n\r\n    function push(uint i)public {\r\n        //append to array\r\n        //this will increase the array length by 1.\r\n        arr.push(i);\r\n\r\n    }\r\n\r\n    function pop()public{\r\n        //remove last element from array\r\n        //this will decrease the array length by 1\r\n        arr.pop();\r\n    }\r\n\r\n    function getlength() public view returns (uint){\r\n        return arr.length;\r\n    }\r\n\r\n    function remove(uint index)public{\r\n        //delete does not change the array length.\r\n        //it resets the value at indexto its default value.\r\n        delete arr[index];\r\n    }\r\n\r\n    function examples() pure external {\r\n        //create array in memory, only fixed size can be created\r\n        uint[] memory a = new uint[](5);\r\n    }\r\n\r\n    }\r\n",
-        "file": "array.sol"
-      }
-    }
-  },
   "Arrayremoving.sol": {
     "__sources__": {
       "Arrayremoving.sol": {
@@ -191,14 +175,6 @@
       }
     }
   },
-  "view.sol": {
-    "__sources__": {
-      "view.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract View{\r\n\r\n    uint256 public Num1 =5;\r\n    uint256 public Num2 =7;\r\n\r\n    function getdata()public returns (uint256 product, uint256 total, uint256 diff){\r\n\r\n        Num1 += 5;\r\n        \r\n        Num2 += 7;\r\n\r\n        product = Num1*Num2;\r\n        total = Num1+Num2;\r\n        diff = Num1-Num2;\r\n    }\r\n}\r\n\r\n//if we want to do any changes in state variable we cant use view\r\n//if we want to see the state variable we can use view .\r\n//view are free to be called without creating a transaction, and they do not consume gas when called from outside the contract.\r\n//view -> function can read blockchain state but cannot modify it.\r\n\r\n",
-        "file": "view.sol"
-      }
-    }
-  },
   "Statevariable.sol": {
     "__sources__": {
       "Statevariable.sol": {
@@ -212,6 +188,30 @@
       "Importenum.sol": {
         "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\nenum Status {\r\n    Pending,\r\n    Shipped,\r\n    Accepted,\r\n    Rejected,\r\n    Canceled\r\n}\r\n\r\ncontract EnumExample {\r\n    Status public status;\r\n}",
         "file": "Importenum.sol"
+      }
+    }
+  },
+  "array.sol": {
+    "__sources__": {
+      "array.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Array{\r\n    // Several ways to initialize an array\r\n\r\n    uint[] public arr;\r\n    uint[] public arr2 =[1,2,3];\r\n    //fixed sized array, all elements initialize to 0\r\n    uint[10] public myFixedsizearr;\r\n\r\n    function get(uint i) public view returns (uint){\r\n        return arr[i];\r\n\r\n    }\r\n\r\n    //solidity can return the entire array.\r\n    //but this function should be avoided for\r\n    //array that can grow indefinitely in length.\r\n\r\n    function getArr() public view returns (uint[] memory){\r\n        return arr;\r\n    }\r\n\r\n    function push(uint i)public {\r\n        //append to array\r\n        //this will increase the array length by 1.\r\n        arr.push(i);\r\n\r\n    }\r\n\r\n    function pop()public{\r\n        //remove last element from array\r\n        //this will decrease the array length by 1\r\n        arr.pop();\r\n    }\r\n\r\n    function getlength() public view returns (uint){\r\n        return arr.length;\r\n    }\r\n\r\n    function remove(uint index)public{\r\n        //delete does not change the array length.\r\n        //it resets the value at indexto its default value.\r\n        delete arr[index];\r\n    }\r\n\r\n    function examples() pure external {\r\n        //create array in memory, only fixed size can be created\r\n        uint[] memory a = new uint[](5);\r\n    }\r\n\r\n    }\r\n",
+        "file": "array.sol"
+      }
+    }
+  },
+  "view.sol": {
+    "__sources__": {
+      "view.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract View{\r\n\r\n    uint256 public Num1 =5;\r\n    uint256 public Num2 =7;\r\n\r\n    function getdata()public returns (uint256 product, uint256 total, uint256 diff){\r\n\r\n        Num1 += 5;\r\n        \r\n        Num2 += 7;\r\n\r\n        product = Num1*Num2;\r\n        total = Num1+Num2;\r\n        diff = Num1-Num2;\r\n    }\r\n}\r\n\r\n//if we want to do any changes in state variable we cant use view\r\n//if we want to see the state variable we can use view .\r\n//view are free to be called without creating a transaction, and they do not consume gas when called from outside the contract.\r\n//view -> function can read blockchain state but cannot modify it.\r\n\r\n",
+        "file": "view.sol"
+      }
+    }
+  },
+  "While.sol": {
+    "__sources__": {
+      "While.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract While{\r\n\r\n    uint256[] data;\r\n    uint8 k =0;\r\n\r\n    function loop()public returns (uint256 [] memory){\r\n        while (k<5) \r\n    {\r\n        k++;\r\n        data.push(k);\r\n    }\r\n    return data;\r\n}\r\n}",
+        "file": "While.sol"
       }
     }
   }
