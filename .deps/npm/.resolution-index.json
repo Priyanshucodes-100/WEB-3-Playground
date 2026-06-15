@@ -214,5 +214,21 @@
         "file": "While.sol"
       }
     }
+  },
+  "solidity practice/array.sol": {
+    "__sources__": {
+      "solidity practice/array.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Array{\r\n    // Several ways to initialize an array\r\n\r\n    uint[] public arr;\r\n    uint[] public arr2 =[1,2,3];\r\n    //fixed sized array, all elements initialize to 0\r\n    uint[10] public myFixedsizearr;\r\n\r\n    function get(uint i) public view returns (uint){\r\n        return arr[i];\r\n\r\n    }\r\n\r\n    //solidity can return the entire array.\r\n    //but this function should be avoided for\r\n    //array that can grow indefinitely in length.\r\n\r\n    function getArr() public view returns (uint[] memory){\r\n        return arr;\r\n    }\r\n\r\n    function push(uint i)public {\r\n        //append to array\r\n        //this will increase the array length by 1.\r\n        arr.push(i);\r\n\r\n    }\r\n\r\n    function pop()public{\r\n        //remove last element from array\r\n        //this will decrease the array length by 1\r\n        arr.pop();\r\n    }\r\n\r\n    function getlength() public view returns (uint){\r\n        return arr.length;\r\n    }\r\n\r\n    function remove(uint index)public{\r\n        //delete does not change the array length.\r\n        //it resets the value at indexto its default value.\r\n        delete arr[index];\r\n    }\r\n\r\n    function examples() pure external {\r\n        //create array in memory, only fixed size can be created\r\n        uint[] memory a = new uint[](5);\r\n    }\r\n\r\n    }\r\n",
+        "file": "solidity practice/array.sol"
+      }
+    }
+  },
+  "solidity practice/Struct.sol": {
+    "__sources__": {
+      "solidity practice/Struct.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Structexample{\r\n\r\n    //define a struct named 'Person'\r\n\r\n    struct Person {\r\n\r\n        string name;\r\n        uint256 age;\r\n    }\r\n\r\n    Person public myPerson;\r\n\r\n    function set(string memory _name, uint256 _age) public {\r\n        myPerson = Person(_name, _age);\r\n    }\r\n\r\n    function get()public view returns (string memory, uint256){\r\n        return (myPerson.name, myPerson.age);\r\n    }\r\n}\r\n",
+        "file": "solidity practice/Struct.sol"
+      }
+    }
   }
 }

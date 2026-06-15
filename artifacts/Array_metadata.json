@@ -161,7 +161,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"array.sol": "Array"
+			"solidity practice/array.sol": "Array"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -175,7 +175,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"array.sol": {
+		"solidity practice/array.sol": {
 			"keccak256": "0xbdb9a0ecddb8d80d9640e8647a1d5eff63a9aaf0e2d806f1b6ebe69b5429bd88",
 			"license": "MIT",
 			"urls": [
