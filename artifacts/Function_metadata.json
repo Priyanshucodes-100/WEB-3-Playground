@@ -6,6 +6,51 @@
 	"output": {
 		"abi": [
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "arr",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "_arr",
+						"type": "uint256[]"
+					}
+				],
+				"name": "arrayinput",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "arrayoutput",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "assigned",
 				"outputs": [
@@ -136,11 +181,11 @@
 	},
 	"sources": {
 		"solidity practice/function2.sol": {
-			"keccak256": "0x29d3964336fd1c8902b6f5b0b1da365e286bac6ce336ffbbcf1776f2daf8c12d",
+			"keccak256": "0xcfa09781504b202459e8fba8523e1902601787a25d9bec37bb3c64b58fb1e45d",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://49bc5ab65811ef400c6fa6423232a827f2e7f16b225dc966b2ae7109cf53e889",
-				"dweb:/ipfs/Qmdw4XjusVMcK6mSdDydJDACDtPX9E2oRrwXCGcCypq6sr"
+				"bzz-raw://5d8939edde0094a10b1b2189701a2e8af535a2722fa4aacc526790cede4d9833",
+				"dweb:/ipfs/QmaToa18WSMGcf4E5c119sGkgCfVA6mQ6e9XTzLrpfFngv"
 			]
 		}
 	},
