@@ -1,8 +1,8 @@
 {
-	"id": "ab56f6fb64097b813a003d11f34e7a81",
+	"id": "175178a98d58ffc00eedc3079239bef2",
 	"_format": "hh-sol-build-info-1",
-	"solcVersion": "0.8.31",
-	"solcLongVersion": "0.8.31+commit.fd3a2265",
+	"solcVersion": "0.8.34",
+	"solcLongVersion": "0.8.34+commit.80d5c536",
 	"input": {
 		"language": "Solidity",
 		"sources": {
@@ -35,7 +35,8 @@
 					]
 				}
 			},
-			"remappings": []
+			"remappings": [],
+			"evmVersion": "paris"
 		}
 	},
 	"output": {
@@ -90,73 +91,73 @@
 						"version": 1
 					},
 					"evm": {
-						"assembly": "    /* \"contracts/NFTcount.sol\":58:444  contract NFTcount{... */\n  mstore(0x40, 0x80)\n  callvalue\n  dup1\n  iszero\n  tag_1\n  jumpi\n  revert(0x00, 0x00)\ntag_1:\n  pop\n  dataSize(sub_0)\n  dup1\n  dataOffset(sub_0)\n  0x00\n  codecopy\n  0x00\n  return\nstop\n\nsub_0: assembly {\n        /* \"contracts/NFTcount.sol\":58:444  contract NFTcount{... */\n      mstore(0x40, 0x80)\n      callvalue\n      dup1\n      iszero\n      tag_1\n      jumpi\n      revert(0x00, 0x00)\n    tag_1:\n      pop\n      jumpi(tag_2, lt(calldatasize, 0x04))\n      shr(0xe0, calldataload(0x00))\n      dup1\n      0x0c38f302\n      eq\n      tag_3\n      jumpi\n      dup1\n      0x3ddb2e7f\n      eq\n      tag_4\n      jumpi\n      dup1\n      0x8acc7b47\n      eq\n      tag_5\n      jumpi\n      dup1\n      0xe02b87bb\n      eq\n      tag_6\n      jumpi\n    tag_2:\n      revert(0x00, 0x00)\n        /* \"contracts/NFTcount.sol\":150:240  function checktotalNFT() public view returns(uint256){... */\n    tag_3:\n      tag_7\n      tag_8\n      jump\t// in\n    tag_7:\n      mload(0x40)\n      tag_9\n      swap2\n      swap1\n      tag_10\n      jump\t// in\n    tag_9:\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"contracts/NFTcount.sol\":82:108  uint256 public numberofNFT */\n    tag_4:\n      tag_11\n      tag_12\n      jump\t// in\n    tag_11:\n      mload(0x40)\n      tag_13\n      swap2\n      swap1\n      tag_10\n      jump\t// in\n    tag_13:\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"contracts/NFTcount.sol\":280:339  function addNFT() public{... */\n    tag_5:\n      tag_14\n      tag_15\n      jump\t// in\n    tag_14:\n      stop\n        /* \"contracts/NFTcount.sol\":379:441  function deleteNFT() public{... */\n    tag_6:\n      tag_16\n      tag_17\n      jump\t// in\n    tag_16:\n      stop\n        /* \"contracts/NFTcount.sol\":150:240  function checktotalNFT() public view returns(uint256){... */\n    tag_8:\n        /* \"contracts/NFTcount.sol\":195:202  uint256 */\n      0x00\n        /* \"contracts/NFTcount.sol\":221:232  numberofNFT */\n      sload(0x00)\n        /* \"contracts/NFTcount.sol\":214:232  return numberofNFT */\n      swap1\n      pop\n        /* \"contracts/NFTcount.sol\":150:240  function checktotalNFT() public view returns(uint256){... */\n      swap1\n      jump\t// out\n        /* \"contracts/NFTcount.sol\":82:108  uint256 public numberofNFT */\n    tag_12:\n      sload(0x00)\n      dup2\n      jump\t// out\n        /* \"contracts/NFTcount.sol\":280:339  function addNFT() public{... */\n    tag_15:\n        /* \"contracts/NFTcount.sol\":330:331  1 */\n      0x01\n        /* \"contracts/NFTcount.sol\":315:326  numberofNFT */\n      0x00\n      0x00\n        /* \"contracts/NFTcount.sol\":315:331  numberofNFT += 1 */\n      dup3\n      dup3\n      sload\n      tag_20\n      swap2\n      swap1\n      tag_21\n      jump\t// in\n    tag_20:\n      swap3\n      pop\n      pop\n      dup2\n      swap1\n      sstore\n      pop\n        /* \"contracts/NFTcount.sol\":280:339  function addNFT() public{... */\n      jump\t// out\n        /* \"contracts/NFTcount.sol\":379:441  function deleteNFT() public{... */\n    tag_17:\n        /* \"contracts/NFTcount.sol\":432:433  1 */\n      0x01\n        /* \"contracts/NFTcount.sol\":417:428  numberofNFT */\n      0x00\n      0x00\n        /* \"contracts/NFTcount.sol\":417:433  numberofNFT -= 1 */\n      dup3\n      dup3\n      sload\n      tag_23\n      swap2\n      swap1\n      tag_24\n      jump\t// in\n    tag_23:\n      swap3\n      pop\n      pop\n      dup2\n      swap1\n      sstore\n      pop\n        /* \"contracts/NFTcount.sol\":379:441  function deleteNFT() public{... */\n      jump\t// out\n        /* \"#utility.yul\":7:84   */\n    tag_25:\n        /* \"#utility.yul\":44:51   */\n      0x00\n        /* \"#utility.yul\":73:78   */\n      dup2\n        /* \"#utility.yul\":62:78   */\n      swap1\n      pop\n        /* \"#utility.yul\":7:84   */\n      swap2\n      swap1\n      pop\n      jump\t// out\n        /* \"#utility.yul\":90:208   */\n    tag_26:\n        /* \"#utility.yul\":177:201   */\n      tag_31\n        /* \"#utility.yul\":195:200   */\n      dup2\n        /* \"#utility.yul\":177:201   */\n      tag_25\n      jump\t// in\n    tag_31:\n        /* \"#utility.yul\":172:175   */\n      dup3\n        /* \"#utility.yul\":165:202   */\n      mstore\n        /* \"#utility.yul\":90:208   */\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":214:436   */\n    tag_10:\n        /* \"#utility.yul\":307:311   */\n      0x00\n        /* \"#utility.yul\":345:347   */\n      0x20\n        /* \"#utility.yul\":334:343   */\n      dup3\n        /* \"#utility.yul\":330:348   */\n      add\n        /* \"#utility.yul\":322:348   */\n      swap1\n      pop\n        /* \"#utility.yul\":358:429   */\n      tag_33\n        /* \"#utility.yul\":426:427   */\n      0x00\n        /* \"#utility.yul\":415:424   */\n      dup4\n        /* \"#utility.yul\":411:428   */\n      add\n        /* \"#utility.yul\":402:408   */\n      dup5\n        /* \"#utility.yul\":358:429   */\n      tag_26\n      jump\t// in\n    tag_33:\n        /* \"#utility.yul\":214:436   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":442:622   */\n    tag_27:\n        /* \"#utility.yul\":490:567   */\n      0x4e487b7100000000000000000000000000000000000000000000000000000000\n        /* \"#utility.yul\":487:488   */\n      0x00\n        /* \"#utility.yul\":480:568   */\n      mstore\n        /* \"#utility.yul\":587:591   */\n      0x11\n        /* \"#utility.yul\":584:585   */\n      0x04\n        /* \"#utility.yul\":577:592   */\n      mstore\n        /* \"#utility.yul\":611:615   */\n      0x24\n        /* \"#utility.yul\":608:609   */\n      0x00\n        /* \"#utility.yul\":601:616   */\n      revert\n        /* \"#utility.yul\":628:819   */\n    tag_21:\n        /* \"#utility.yul\":668:671   */\n      0x00\n        /* \"#utility.yul\":687:707   */\n      tag_36\n        /* \"#utility.yul\":705:706   */\n      dup3\n        /* \"#utility.yul\":687:707   */\n      tag_25\n      jump\t// in\n    tag_36:\n        /* \"#utility.yul\":682:707   */\n      swap2\n      pop\n        /* \"#utility.yul\":721:741   */\n      tag_37\n        /* \"#utility.yul\":739:740   */\n      dup4\n        /* \"#utility.yul\":721:741   */\n      tag_25\n      jump\t// in\n    tag_37:\n        /* \"#utility.yul\":716:741   */\n      swap3\n      pop\n        /* \"#utility.yul\":764:765   */\n      dup3\n        /* \"#utility.yul\":761:762   */\n      dup3\n        /* \"#utility.yul\":757:766   */\n      add\n        /* \"#utility.yul\":750:766   */\n      swap1\n      pop\n        /* \"#utility.yul\":785:788   */\n      dup1\n        /* \"#utility.yul\":782:783   */\n      dup3\n        /* \"#utility.yul\":779:789   */\n      gt\n        /* \"#utility.yul\":776:812   */\n      iszero\n      tag_38\n      jumpi\n        /* \"#utility.yul\":792:810   */\n      tag_39\n      tag_27\n      jump\t// in\n    tag_39:\n        /* \"#utility.yul\":776:812   */\n    tag_38:\n        /* \"#utility.yul\":628:819   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":825:1019   */\n    tag_24:\n        /* \"#utility.yul\":865:869   */\n      0x00\n        /* \"#utility.yul\":885:905   */\n      tag_41\n        /* \"#utility.yul\":903:904   */\n      dup3\n        /* \"#utility.yul\":885:905   */\n      tag_25\n      jump\t// in\n    tag_41:\n        /* \"#utility.yul\":880:905   */\n      swap2\n      pop\n        /* \"#utility.yul\":919:939   */\n      tag_42\n        /* \"#utility.yul\":937:938   */\n      dup4\n        /* \"#utility.yul\":919:939   */\n      tag_25\n      jump\t// in\n    tag_42:\n        /* \"#utility.yul\":914:939   */\n      swap3\n      pop\n        /* \"#utility.yul\":963:964   */\n      dup3\n        /* \"#utility.yul\":960:961   */\n      dup3\n        /* \"#utility.yul\":956:965   */\n      sub\n        /* \"#utility.yul\":948:965   */\n      swap1\n      pop\n        /* \"#utility.yul\":987:988   */\n      dup2\n        /* \"#utility.yul\":981:985   */\n      dup2\n        /* \"#utility.yul\":978:989   */\n      gt\n        /* \"#utility.yul\":975:1012   */\n      iszero\n      tag_43\n      jumpi\n        /* \"#utility.yul\":992:1010   */\n      tag_44\n      tag_27\n      jump\t// in\n    tag_44:\n        /* \"#utility.yul\":975:1012   */\n    tag_43:\n        /* \"#utility.yul\":825:1019   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n\n    auxdata: 0xa264697066735822122039242f63918cdb4c5100365c7ca4a3f054b4f2a6db01b264bf48cc2d7238c1aa64736f6c634300081f0033\n}\n",
+						"assembly": "    /* \"contracts/NFTcount.sol\":58:444  contract NFTcount{... */\n  mstore(0x40, 0x80)\n  callvalue\n  dup1\n  iszero\n  tag_1\n  jumpi\n  0x00\n  dup1\n  revert\ntag_1:\n  pop\n  dataSize(sub_0)\n  dup1\n  dataOffset(sub_0)\n  0x00\n  codecopy\n  0x00\n  return\nstop\n\nsub_0: assembly {\n        /* \"contracts/NFTcount.sol\":58:444  contract NFTcount{... */\n      mstore(0x40, 0x80)\n      callvalue\n      dup1\n      iszero\n      tag_1\n      jumpi\n      0x00\n      dup1\n      revert\n    tag_1:\n      pop\n      jumpi(tag_2, lt(calldatasize, 0x04))\n      shr(0xe0, calldataload(0x00))\n      dup1\n      0x0c38f302\n      eq\n      tag_3\n      jumpi\n      dup1\n      0x3ddb2e7f\n      eq\n      tag_4\n      jumpi\n      dup1\n      0x8acc7b47\n      eq\n      tag_5\n      jumpi\n      dup1\n      0xe02b87bb\n      eq\n      tag_6\n      jumpi\n    tag_2:\n      0x00\n      dup1\n      revert\n        /* \"contracts/NFTcount.sol\":150:240  function checktotalNFT() public view returns(uint256){... */\n    tag_3:\n      tag_7\n      tag_8\n      jump\t// in\n    tag_7:\n      mload(0x40)\n      tag_9\n      swap2\n      swap1\n      tag_10\n      jump\t// in\n    tag_9:\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"contracts/NFTcount.sol\":82:108  uint256 public numberofNFT */\n    tag_4:\n      tag_11\n      tag_12\n      jump\t// in\n    tag_11:\n      mload(0x40)\n      tag_13\n      swap2\n      swap1\n      tag_10\n      jump\t// in\n    tag_13:\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"contracts/NFTcount.sol\":280:339  function addNFT() public{... */\n    tag_5:\n      tag_14\n      tag_15\n      jump\t// in\n    tag_14:\n      stop\n        /* \"contracts/NFTcount.sol\":379:441  function deleteNFT() public{... */\n    tag_6:\n      tag_16\n      tag_17\n      jump\t// in\n    tag_16:\n      stop\n        /* \"contracts/NFTcount.sol\":150:240  function checktotalNFT() public view returns(uint256){... */\n    tag_8:\n        /* \"contracts/NFTcount.sol\":195:202  uint256 */\n      0x00\n        /* \"contracts/NFTcount.sol\":221:232  numberofNFT */\n      dup1\n      sload\n        /* \"contracts/NFTcount.sol\":214:232  return numberofNFT */\n      swap1\n      pop\n        /* \"contracts/NFTcount.sol\":150:240  function checktotalNFT() public view returns(uint256){... */\n      swap1\n      jump\t// out\n        /* \"contracts/NFTcount.sol\":82:108  uint256 public numberofNFT */\n    tag_12:\n      sload(0x00)\n      dup2\n      jump\t// out\n        /* \"contracts/NFTcount.sol\":280:339  function addNFT() public{... */\n    tag_15:\n        /* \"contracts/NFTcount.sol\":330:331  1 */\n      0x01\n        /* \"contracts/NFTcount.sol\":315:326  numberofNFT */\n      0x00\n      dup1\n        /* \"contracts/NFTcount.sol\":315:331  numberofNFT += 1 */\n      dup3\n      dup3\n      sload\n      tag_20\n      swap2\n      swap1\n      tag_21\n      jump\t// in\n    tag_20:\n      swap3\n      pop\n      pop\n      dup2\n      swap1\n      sstore\n      pop\n        /* \"contracts/NFTcount.sol\":280:339  function addNFT() public{... */\n      jump\t// out\n        /* \"contracts/NFTcount.sol\":379:441  function deleteNFT() public{... */\n    tag_17:\n        /* \"contracts/NFTcount.sol\":432:433  1 */\n      0x01\n        /* \"contracts/NFTcount.sol\":417:428  numberofNFT */\n      0x00\n      dup1\n        /* \"contracts/NFTcount.sol\":417:433  numberofNFT -= 1 */\n      dup3\n      dup3\n      sload\n      tag_23\n      swap2\n      swap1\n      tag_24\n      jump\t// in\n    tag_23:\n      swap3\n      pop\n      pop\n      dup2\n      swap1\n      sstore\n      pop\n        /* \"contracts/NFTcount.sol\":379:441  function deleteNFT() public{... */\n      jump\t// out\n        /* \"#utility.yul\":7:84   */\n    tag_25:\n        /* \"#utility.yul\":44:51   */\n      0x00\n        /* \"#utility.yul\":73:78   */\n      dup2\n        /* \"#utility.yul\":62:78   */\n      swap1\n      pop\n        /* \"#utility.yul\":7:84   */\n      swap2\n      swap1\n      pop\n      jump\t// out\n        /* \"#utility.yul\":90:208   */\n    tag_26:\n        /* \"#utility.yul\":177:201   */\n      tag_31\n        /* \"#utility.yul\":195:200   */\n      dup2\n        /* \"#utility.yul\":177:201   */\n      tag_25\n      jump\t// in\n    tag_31:\n        /* \"#utility.yul\":172:175   */\n      dup3\n        /* \"#utility.yul\":165:202   */\n      mstore\n        /* \"#utility.yul\":90:208   */\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":214:436   */\n    tag_10:\n        /* \"#utility.yul\":307:311   */\n      0x00\n        /* \"#utility.yul\":345:347   */\n      0x20\n        /* \"#utility.yul\":334:343   */\n      dup3\n        /* \"#utility.yul\":330:348   */\n      add\n        /* \"#utility.yul\":322:348   */\n      swap1\n      pop\n        /* \"#utility.yul\":358:429   */\n      tag_33\n        /* \"#utility.yul\":426:427   */\n      0x00\n        /* \"#utility.yul\":415:424   */\n      dup4\n        /* \"#utility.yul\":411:428   */\n      add\n        /* \"#utility.yul\":402:408   */\n      dup5\n        /* \"#utility.yul\":358:429   */\n      tag_26\n      jump\t// in\n    tag_33:\n        /* \"#utility.yul\":214:436   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":442:622   */\n    tag_27:\n        /* \"#utility.yul\":490:567   */\n      0x4e487b7100000000000000000000000000000000000000000000000000000000\n        /* \"#utility.yul\":487:488   */\n      0x00\n        /* \"#utility.yul\":480:568   */\n      mstore\n        /* \"#utility.yul\":587:591   */\n      0x11\n        /* \"#utility.yul\":584:585   */\n      0x04\n        /* \"#utility.yul\":577:592   */\n      mstore\n        /* \"#utility.yul\":611:615   */\n      0x24\n        /* \"#utility.yul\":608:609   */\n      0x00\n        /* \"#utility.yul\":601:616   */\n      revert\n        /* \"#utility.yul\":628:819   */\n    tag_21:\n        /* \"#utility.yul\":668:671   */\n      0x00\n        /* \"#utility.yul\":687:707   */\n      tag_36\n        /* \"#utility.yul\":705:706   */\n      dup3\n        /* \"#utility.yul\":687:707   */\n      tag_25\n      jump\t// in\n    tag_36:\n        /* \"#utility.yul\":682:707   */\n      swap2\n      pop\n        /* \"#utility.yul\":721:741   */\n      tag_37\n        /* \"#utility.yul\":739:740   */\n      dup4\n        /* \"#utility.yul\":721:741   */\n      tag_25\n      jump\t// in\n    tag_37:\n        /* \"#utility.yul\":716:741   */\n      swap3\n      pop\n        /* \"#utility.yul\":764:765   */\n      dup3\n        /* \"#utility.yul\":761:762   */\n      dup3\n        /* \"#utility.yul\":757:766   */\n      add\n        /* \"#utility.yul\":750:766   */\n      swap1\n      pop\n        /* \"#utility.yul\":785:788   */\n      dup1\n        /* \"#utility.yul\":782:783   */\n      dup3\n        /* \"#utility.yul\":779:789   */\n      gt\n        /* \"#utility.yul\":776:812   */\n      iszero\n      tag_38\n      jumpi\n        /* \"#utility.yul\":792:810   */\n      tag_39\n      tag_27\n      jump\t// in\n    tag_39:\n        /* \"#utility.yul\":776:812   */\n    tag_38:\n        /* \"#utility.yul\":628:819   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n        /* \"#utility.yul\":825:1019   */\n    tag_24:\n        /* \"#utility.yul\":865:869   */\n      0x00\n        /* \"#utility.yul\":885:905   */\n      tag_41\n        /* \"#utility.yul\":903:904   */\n      dup3\n        /* \"#utility.yul\":885:905   */\n      tag_25\n      jump\t// in\n    tag_41:\n        /* \"#utility.yul\":880:905   */\n      swap2\n      pop\n        /* \"#utility.yul\":919:939   */\n      tag_42\n        /* \"#utility.yul\":937:938   */\n      dup4\n        /* \"#utility.yul\":919:939   */\n      tag_25\n      jump\t// in\n    tag_42:\n        /* \"#utility.yul\":914:939   */\n      swap3\n      pop\n        /* \"#utility.yul\":963:964   */\n      dup3\n        /* \"#utility.yul\":960:961   */\n      dup3\n        /* \"#utility.yul\":956:965   */\n      sub\n        /* \"#utility.yul\":948:965   */\n      swap1\n      pop\n        /* \"#utility.yul\":987:988   */\n      dup2\n        /* \"#utility.yul\":981:985   */\n      dup2\n        /* \"#utility.yul\":978:989   */\n      gt\n        /* \"#utility.yul\":975:1012   */\n      iszero\n      tag_43\n      jumpi\n        /* \"#utility.yul\":992:1010   */\n      tag_44\n      tag_27\n      jump\t// in\n    tag_44:\n        /* \"#utility.yul\":975:1012   */\n    tag_43:\n        /* \"#utility.yul\":825:1019   */\n      swap3\n      swap2\n      pop\n      pop\n      jump\t// out\n\n    auxdata: 0xa2646970667358221220587471bb3bee5836bf11bed9b1b755357ded6e82306d8119b4ca25199d9c439264736f6c63430008220033\n}\n",
 						"bytecode": {
 							"functionDebugData": {},
 							"generatedSources": [],
 							"linkReferences": {},
-							"object": "6080604052348015600e575f5ffd5b506101d98061001c5f395ff3fe608060405234801561000f575f5ffd5b506004361061004a575f3560e01c80630c38f3021461004e5780633ddb2e7f1461006c5780638acc7b471461008a578063e02b87bb14610094575b5f5ffd5b61005661009e565b60405161006391906100f7565b60405180910390f35b6100746100a6565b60405161008191906100f7565b60405180910390f35b6100926100ab565b005b61009c6100c5565b005b5f5f54905090565b5f5481565b60015f5f8282546100bc919061013d565b92505081905550565b60015f5f8282546100d69190610170565b92505081905550565b5f819050919050565b6100f1816100df565b82525050565b5f60208201905061010a5f8301846100e8565b92915050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b5f610147826100df565b9150610152836100df565b925082820190508082111561016a57610169610110565b5b92915050565b5f61017a826100df565b9150610185836100df565b925082820390508181111561019d5761019c610110565b5b9291505056fea264697066735822122039242f63918cdb4c5100365c7ca4a3f054b4f2a6db01b264bf48cc2d7238c1aa64736f6c634300081f0033",
-							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xE JUMPI PUSH0 PUSH0 REVERT JUMPDEST POP PUSH2 0x1D9 DUP1 PUSH2 0x1C PUSH0 CODECOPY PUSH0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0xF JUMPI PUSH0 PUSH0 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x4A JUMPI PUSH0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC38F302 EQ PUSH2 0x4E JUMPI DUP1 PUSH4 0x3DDB2E7F EQ PUSH2 0x6C JUMPI DUP1 PUSH4 0x8ACC7B47 EQ PUSH2 0x8A JUMPI DUP1 PUSH4 0xE02B87BB EQ PUSH2 0x94 JUMPI JUMPDEST PUSH0 PUSH0 REVERT JUMPDEST PUSH2 0x56 PUSH2 0x9E JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x63 SWAP2 SWAP1 PUSH2 0xF7 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x74 PUSH2 0xA6 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x81 SWAP2 SWAP1 PUSH2 0xF7 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x92 PUSH2 0xAB JUMP JUMPDEST STOP JUMPDEST PUSH2 0x9C PUSH2 0xC5 JUMP JUMPDEST STOP JUMPDEST PUSH0 PUSH0 SLOAD SWAP1 POP SWAP1 JUMP JUMPDEST PUSH0 SLOAD DUP2 JUMP JUMPDEST PUSH1 0x1 PUSH0 PUSH0 DUP3 DUP3 SLOAD PUSH2 0xBC SWAP2 SWAP1 PUSH2 0x13D JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH1 0x1 PUSH0 PUSH0 DUP3 DUP3 SLOAD PUSH2 0xD6 SWAP2 SWAP1 PUSH2 0x170 JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH0 DUP2 SWAP1 POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH2 0xF1 DUP2 PUSH2 0xDF JUMP JUMPDEST DUP3 MSTORE POP POP JUMP JUMPDEST PUSH0 PUSH1 0x20 DUP3 ADD SWAP1 POP PUSH2 0x10A PUSH0 DUP4 ADD DUP5 PUSH2 0xE8 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH32 0x4E487B7100000000000000000000000000000000000000000000000000000000 PUSH0 MSTORE PUSH1 0x11 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH0 REVERT JUMPDEST PUSH0 PUSH2 0x147 DUP3 PUSH2 0xDF JUMP JUMPDEST SWAP2 POP PUSH2 0x152 DUP4 PUSH2 0xDF JUMP JUMPDEST SWAP3 POP DUP3 DUP3 ADD SWAP1 POP DUP1 DUP3 GT ISZERO PUSH2 0x16A JUMPI PUSH2 0x169 PUSH2 0x110 JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH0 PUSH2 0x17A DUP3 PUSH2 0xDF JUMP JUMPDEST SWAP2 POP PUSH2 0x185 DUP4 PUSH2 0xDF JUMP JUMPDEST SWAP3 POP DUP3 DUP3 SUB SWAP1 POP DUP2 DUP2 GT ISZERO PUSH2 0x19D JUMPI PUSH2 0x19C PUSH2 0x110 JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 CODECOPY 0x24 0x2F PUSH4 0x918CDB4C MLOAD STOP CALLDATASIZE TLOAD PUSH29 0xA4A3F054B4F2A6DB01B264BF48CC2D7238C1AA64736F6C634300081F00 CALLER ",
+							"object": "6080604052348015600f57600080fd5b506101e78061001f6000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c80630c38f302146100515780633ddb2e7f1461006f5780638acc7b471461008d578063e02b87bb14610097575b600080fd5b6100596100a1565b60405161006691906100ff565b60405180910390f35b6100776100aa565b60405161008491906100ff565b60405180910390f35b6100956100b0565b005b61009f6100cb565b005b60008054905090565b60005481565b60016000808282546100c29190610149565b92505081905550565b60016000808282546100dd919061017d565b92505081905550565b6000819050919050565b6100f9816100e6565b82525050565b600060208201905061011460008301846100f0565b92915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b6000610154826100e6565b915061015f836100e6565b92508282019050808211156101775761017661011a565b5b92915050565b6000610188826100e6565b9150610193836100e6565b92508282039050818111156101ab576101aa61011a565b5b9291505056fea2646970667358221220587471bb3bee5836bf11bed9b1b755357ded6e82306d8119b4ca25199d9c439264736f6c63430008220033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH1 0xF JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x1E7 DUP1 PUSH2 0x1F PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x4C JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC38F302 EQ PUSH2 0x51 JUMPI DUP1 PUSH4 0x3DDB2E7F EQ PUSH2 0x6F JUMPI DUP1 PUSH4 0x8ACC7B47 EQ PUSH2 0x8D JUMPI DUP1 PUSH4 0xE02B87BB EQ PUSH2 0x97 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x59 PUSH2 0xA1 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x66 SWAP2 SWAP1 PUSH2 0xFF JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x77 PUSH2 0xAA JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x84 SWAP2 SWAP1 PUSH2 0xFF JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x95 PUSH2 0xB0 JUMP JUMPDEST STOP JUMPDEST PUSH2 0x9F PUSH2 0xCB JUMP JUMPDEST STOP JUMPDEST PUSH1 0x0 DUP1 SLOAD SWAP1 POP SWAP1 JUMP JUMPDEST PUSH1 0x0 SLOAD DUP2 JUMP JUMPDEST PUSH1 0x1 PUSH1 0x0 DUP1 DUP3 DUP3 SLOAD PUSH2 0xC2 SWAP2 SWAP1 PUSH2 0x149 JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH1 0x1 PUSH1 0x0 DUP1 DUP3 DUP3 SLOAD PUSH2 0xDD SWAP2 SWAP1 PUSH2 0x17D JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH1 0x0 DUP2 SWAP1 POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH2 0xF9 DUP2 PUSH2 0xE6 JUMP JUMPDEST DUP3 MSTORE POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x20 DUP3 ADD SWAP1 POP PUSH2 0x114 PUSH1 0x0 DUP4 ADD DUP5 PUSH2 0xF0 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH32 0x4E487B7100000000000000000000000000000000000000000000000000000000 PUSH1 0x0 MSTORE PUSH1 0x11 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST PUSH1 0x0 PUSH2 0x154 DUP3 PUSH2 0xE6 JUMP JUMPDEST SWAP2 POP PUSH2 0x15F DUP4 PUSH2 0xE6 JUMP JUMPDEST SWAP3 POP DUP3 DUP3 ADD SWAP1 POP DUP1 DUP3 GT ISZERO PUSH2 0x177 JUMPI PUSH2 0x176 PUSH2 0x11A JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH1 0x0 PUSH2 0x188 DUP3 PUSH2 0xE6 JUMP JUMPDEST SWAP2 POP PUSH2 0x193 DUP4 PUSH2 0xE6 JUMP JUMPDEST SWAP3 POP DUP3 DUP3 SUB SWAP1 POP DUP2 DUP2 GT ISZERO PUSH2 0x1AB JUMPI PUSH2 0x1AA PUSH2 0x11A JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 PC PUSH21 0x71BB3BEE5836BF11BED9B1B755357DED6E82306D81 NOT 0xB4 0xCA 0x25 NOT SWAP14 SWAP13 NUMBER SWAP3 PUSH5 0x736F6C6343 STOP ADDMOD 0x22 STOP CALLER ",
 							"sourceMap": "58:386:0:-:0;;;;;;;;;;;;;;;;;;;"
 						},
 						"deployedBytecode": {
 							"functionDebugData": {
 								"@addNFT_19": {
-									"entryPoint": 171,
+									"entryPoint": 176,
 									"id": 19,
 									"parameterSlots": 0,
 									"returnSlots": 0
 								},
 								"@checktotalNFT_11": {
-									"entryPoint": 158,
+									"entryPoint": 161,
 									"id": 11,
 									"parameterSlots": 0,
 									"returnSlots": 1
 								},
 								"@deleteNFT_27": {
-									"entryPoint": 197,
+									"entryPoint": 203,
 									"id": 27,
 									"parameterSlots": 0,
 									"returnSlots": 0
 								},
 								"@numberofNFT_3": {
-									"entryPoint": 166,
+									"entryPoint": 170,
 									"id": 3,
 									"parameterSlots": 0,
 									"returnSlots": 0
 								},
 								"abi_encode_t_uint256_to_t_uint256_fromStack": {
-									"entryPoint": 232,
+									"entryPoint": 240,
 									"id": null,
 									"parameterSlots": 2,
 									"returnSlots": 0
 								},
 								"abi_encode_tuple_t_uint256__to_t_uint256__fromStack_reversed": {
-									"entryPoint": 247,
+									"entryPoint": 255,
 									"id": null,
 									"parameterSlots": 2,
 									"returnSlots": 1
 								},
 								"checked_add_t_uint256": {
-									"entryPoint": 317,
+									"entryPoint": 329,
 									"id": null,
 									"parameterSlots": 2,
 									"returnSlots": 1
 								},
 								"checked_sub_t_uint256": {
-									"entryPoint": 368,
+									"entryPoint": 381,
 									"id": null,
 									"parameterSlots": 2,
 									"returnSlots": 1
 								},
 								"cleanup_t_uint256": {
-									"entryPoint": 223,
+									"entryPoint": 230,
 									"id": null,
 									"parameterSlots": 1,
 									"returnSlots": 1
 								},
 								"panic_error_0x11": {
-									"entryPoint": 272,
+									"entryPoint": 282,
 									"id": null,
 									"parameterSlots": 0,
 									"returnSlots": 0
@@ -933,21 +934,21 @@
 							],
 							"immutableReferences": {},
 							"linkReferences": {},
-							"object": "608060405234801561000f575f5ffd5b506004361061004a575f3560e01c80630c38f3021461004e5780633ddb2e7f1461006c5780638acc7b471461008a578063e02b87bb14610094575b5f5ffd5b61005661009e565b60405161006391906100f7565b60405180910390f35b6100746100a6565b60405161008191906100f7565b60405180910390f35b6100926100ab565b005b61009c6100c5565b005b5f5f54905090565b5f5481565b60015f5f8282546100bc919061013d565b92505081905550565b60015f5f8282546100d69190610170565b92505081905550565b5f819050919050565b6100f1816100df565b82525050565b5f60208201905061010a5f8301846100e8565b92915050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b5f610147826100df565b9150610152836100df565b925082820190508082111561016a57610169610110565b5b92915050565b5f61017a826100df565b9150610185836100df565b925082820390508181111561019d5761019c610110565b5b9291505056fea264697066735822122039242f63918cdb4c5100365c7ca4a3f054b4f2a6db01b264bf48cc2d7238c1aa64736f6c634300081f0033",
-							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0xF JUMPI PUSH0 PUSH0 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x4A JUMPI PUSH0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC38F302 EQ PUSH2 0x4E JUMPI DUP1 PUSH4 0x3DDB2E7F EQ PUSH2 0x6C JUMPI DUP1 PUSH4 0x8ACC7B47 EQ PUSH2 0x8A JUMPI DUP1 PUSH4 0xE02B87BB EQ PUSH2 0x94 JUMPI JUMPDEST PUSH0 PUSH0 REVERT JUMPDEST PUSH2 0x56 PUSH2 0x9E JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x63 SWAP2 SWAP1 PUSH2 0xF7 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x74 PUSH2 0xA6 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x81 SWAP2 SWAP1 PUSH2 0xF7 JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x92 PUSH2 0xAB JUMP JUMPDEST STOP JUMPDEST PUSH2 0x9C PUSH2 0xC5 JUMP JUMPDEST STOP JUMPDEST PUSH0 PUSH0 SLOAD SWAP1 POP SWAP1 JUMP JUMPDEST PUSH0 SLOAD DUP2 JUMP JUMPDEST PUSH1 0x1 PUSH0 PUSH0 DUP3 DUP3 SLOAD PUSH2 0xBC SWAP2 SWAP1 PUSH2 0x13D JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH1 0x1 PUSH0 PUSH0 DUP3 DUP3 SLOAD PUSH2 0xD6 SWAP2 SWAP1 PUSH2 0x170 JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH0 DUP2 SWAP1 POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH2 0xF1 DUP2 PUSH2 0xDF JUMP JUMPDEST DUP3 MSTORE POP POP JUMP JUMPDEST PUSH0 PUSH1 0x20 DUP3 ADD SWAP1 POP PUSH2 0x10A PUSH0 DUP4 ADD DUP5 PUSH2 0xE8 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH32 0x4E487B7100000000000000000000000000000000000000000000000000000000 PUSH0 MSTORE PUSH1 0x11 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH0 REVERT JUMPDEST PUSH0 PUSH2 0x147 DUP3 PUSH2 0xDF JUMP JUMPDEST SWAP2 POP PUSH2 0x152 DUP4 PUSH2 0xDF JUMP JUMPDEST SWAP3 POP DUP3 DUP3 ADD SWAP1 POP DUP1 DUP3 GT ISZERO PUSH2 0x16A JUMPI PUSH2 0x169 PUSH2 0x110 JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH0 PUSH2 0x17A DUP3 PUSH2 0xDF JUMP JUMPDEST SWAP2 POP PUSH2 0x185 DUP4 PUSH2 0xDF JUMP JUMPDEST SWAP3 POP DUP3 DUP3 SUB SWAP1 POP DUP2 DUP2 GT ISZERO PUSH2 0x19D JUMPI PUSH2 0x19C PUSH2 0x110 JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 CODECOPY 0x24 0x2F PUSH4 0x918CDB4C MLOAD STOP CALLDATASIZE TLOAD PUSH29 0xA4A3F054B4F2A6DB01B264BF48CC2D7238C1AA64736F6C634300081F00 CALLER ",
+							"object": "608060405234801561001057600080fd5b506004361061004c5760003560e01c80630c38f302146100515780633ddb2e7f1461006f5780638acc7b471461008d578063e02b87bb14610097575b600080fd5b6100596100a1565b60405161006691906100ff565b60405180910390f35b6100776100aa565b60405161008491906100ff565b60405180910390f35b6100956100b0565b005b61009f6100cb565b005b60008054905090565b60005481565b60016000808282546100c29190610149565b92505081905550565b60016000808282546100dd919061017d565b92505081905550565b6000819050919050565b6100f9816100e6565b82525050565b600060208201905061011460008301846100f0565b92915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b6000610154826100e6565b915061015f836100e6565b92508282019050808211156101775761017661011a565b5b92915050565b6000610188826100e6565b9150610193836100e6565b92508282039050818111156101ab576101aa61011a565b5b9291505056fea2646970667358221220587471bb3bee5836bf11bed9b1b755357ded6e82306d8119b4ca25199d9c439264736f6c63430008220033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x4C JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0xC38F302 EQ PUSH2 0x51 JUMPI DUP1 PUSH4 0x3DDB2E7F EQ PUSH2 0x6F JUMPI DUP1 PUSH4 0x8ACC7B47 EQ PUSH2 0x8D JUMPI DUP1 PUSH4 0xE02B87BB EQ PUSH2 0x97 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x59 PUSH2 0xA1 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x66 SWAP2 SWAP1 PUSH2 0xFF JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x77 PUSH2 0xAA JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x84 SWAP2 SWAP1 PUSH2 0xFF JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x95 PUSH2 0xB0 JUMP JUMPDEST STOP JUMPDEST PUSH2 0x9F PUSH2 0xCB JUMP JUMPDEST STOP JUMPDEST PUSH1 0x0 DUP1 SLOAD SWAP1 POP SWAP1 JUMP JUMPDEST PUSH1 0x0 SLOAD DUP2 JUMP JUMPDEST PUSH1 0x1 PUSH1 0x0 DUP1 DUP3 DUP3 SLOAD PUSH2 0xC2 SWAP2 SWAP1 PUSH2 0x149 JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH1 0x1 PUSH1 0x0 DUP1 DUP3 DUP3 SLOAD PUSH2 0xDD SWAP2 SWAP1 PUSH2 0x17D JUMP JUMPDEST SWAP3 POP POP DUP2 SWAP1 SSTORE POP JUMP JUMPDEST PUSH1 0x0 DUP2 SWAP1 POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH2 0xF9 DUP2 PUSH2 0xE6 JUMP JUMPDEST DUP3 MSTORE POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x20 DUP3 ADD SWAP1 POP PUSH2 0x114 PUSH1 0x0 DUP4 ADD DUP5 PUSH2 0xF0 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH32 0x4E487B7100000000000000000000000000000000000000000000000000000000 PUSH1 0x0 MSTORE PUSH1 0x11 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST PUSH1 0x0 PUSH2 0x154 DUP3 PUSH2 0xE6 JUMP JUMPDEST SWAP2 POP PUSH2 0x15F DUP4 PUSH2 0xE6 JUMP JUMPDEST SWAP3 POP DUP3 DUP3 ADD SWAP1 POP DUP1 DUP3 GT ISZERO PUSH2 0x177 JUMPI PUSH2 0x176 PUSH2 0x11A JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH1 0x0 PUSH2 0x188 DUP3 PUSH2 0xE6 JUMP JUMPDEST SWAP2 POP PUSH2 0x193 DUP4 PUSH2 0xE6 JUMP JUMPDEST SWAP3 POP DUP3 DUP3 SUB SWAP1 POP DUP2 DUP2 GT ISZERO PUSH2 0x1AB JUMPI PUSH2 0x1AA PUSH2 0x11A JUMP JUMPDEST JUMPDEST SWAP3 SWAP2 POP POP JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 PC PUSH21 0x71BB3BEE5836BF11BED9B1B755357DED6E82306D81 NOT 0xB4 0xCA 0x25 NOT SWAP14 SWAP13 NUMBER SWAP3 PUSH5 0x736F6C6343 STOP ADDMOD 0x22 STOP CALLER ",
 							"sourceMap": "58:386:0:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;150:90;;;:::i;:::-;;;;;;;:::i;:::-;;;;;;;;82:26;;;:::i;:::-;;;;;;;:::i;:::-;;;;;;;;280:59;;;:::i;:::-;;379:62;;;:::i;:::-;;150:90;195:7;221:11;;214:18;;150:90;:::o;82:26::-;;;;:::o;280:59::-;330:1;315:11;;:16;;;;;;;:::i;:::-;;;;;;;;280:59::o;379:62::-;432:1;417:11;;:16;;;;;;;:::i;:::-;;;;;;;;379:62::o;7:77:1:-;44:7;73:5;62:16;;7:77;;;:::o;90:118::-;177:24;195:5;177:24;:::i;:::-;172:3;165:37;90:118;;:::o;214:222::-;307:4;345:2;334:9;330:18;322:26;;358:71;426:1;415:9;411:17;402:6;358:71;:::i;:::-;214:222;;;;:::o;442:180::-;490:77;487:1;480:88;587:4;584:1;577:15;611:4;608:1;601:15;628:191;668:3;687:20;705:1;687:20;:::i;:::-;682:25;;721:20;739:1;721:20;:::i;:::-;716:25;;764:1;761;757:9;750:16;;785:3;782:1;779:10;776:36;;;792:18;;:::i;:::-;776:36;628:191;;;;:::o;825:194::-;865:4;885:20;903:1;885:20;:::i;:::-;880:25;;919:20;937:1;919:20;:::i;:::-;914:25;;963:1;960;956:9;948:17;;987:1;981:4;978:11;975:37;;;992:18;;:::i;:::-;975:37;825:194;;;;:::o"
 						},
 						"gasEstimates": {
 							"creation": {
-								"codeDepositCost": "94600",
-								"executionCost": "139",
-								"totalCost": "94739"
+								"codeDepositCost": "97400",
+								"executionCost": "147",
+								"totalCost": "97547"
 							},
 							"external": {
 								"addNFT()": "infinite",
-								"checktotalNFT()": "2409",
+								"checktotalNFT()": "2415",
 								"deleteNFT()": "infinite",
-								"numberofNFT()": "2424"
+								"numberofNFT()": "2429"
 							}
 						},
 						"legacyAssembly": {
@@ -1013,9 +1014,8 @@
 								{
 									"begin": 58,
 									"end": 444,
-									"name": "PUSH",
-									"source": 0,
-									"value": "0"
+									"name": "DUP1",
+									"source": 0
 								},
 								{
 									"begin": 58,
@@ -1091,7 +1091,7 @@
 							],
 							".data": {
 								"0": {
-									".auxdata": "a264697066735822122039242f63918cdb4c5100365c7ca4a3f054b4f2a6db01b264bf48cc2d7238c1aa64736f6c634300081f0033",
+									".auxdata": "a2646970667358221220587471bb3bee5836bf11bed9b1b755357ded6e82306d8119b4ca25199d9c439264736f6c63430008220033",
 									".code": [
 										{
 											"begin": 58,
@@ -1154,9 +1154,8 @@
 										{
 											"begin": 58,
 											"end": 444,
-											"name": "PUSH",
-											"source": 0,
-											"value": "0"
+											"name": "DUP1",
+											"source": 0
 										},
 										{
 											"begin": 58,
@@ -1392,9 +1391,8 @@
 										{
 											"begin": 58,
 											"end": 444,
-											"name": "PUSH",
-											"source": 0,
-											"value": "0"
+											"name": "DUP1",
+											"source": 0
 										},
 										{
 											"begin": 58,
@@ -1829,9 +1827,8 @@
 										{
 											"begin": 221,
 											"end": 232,
-											"name": "PUSH",
-											"source": 0,
-											"value": "0"
+											"name": "DUP1",
+											"source": 0
 										},
 										{
 											"begin": 221,
@@ -1933,9 +1930,8 @@
 										{
 											"begin": 315,
 											"end": 326,
-											"name": "PUSH",
-											"source": 0,
-											"value": "0"
+											"name": "DUP1",
+											"source": 0
 										},
 										{
 											"begin": 315,
@@ -2080,9 +2076,8 @@
 										{
 											"begin": 417,
 											"end": 428,
-											"name": "PUSH",
-											"source": 0,
-											"value": "0"
+											"name": "DUP1",
+											"source": 0
 										},
 										{
 											"begin": 417,
@@ -3111,7 +3106,7 @@
 							"numberofNFT()": "3ddb2e7f"
 						}
 					},
-					"metadata": "{\"compiler\":{\"version\":\"0.8.31+commit.fd3a2265\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"addNFT\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"checktotalNFT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"deleteNFT\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"numberofNFT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/NFTcount.sol\":\"NFTcount\"},\"evmVersion\":\"osaka\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":false,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/NFTcount.sol\":{\"keccak256\":\"0xa759b6e588e6fce9c0a96d66f0b971f87167bd6be1a78880d1e825049af2a06a\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://b1c62230c78c564f851c301c6c47b79bf221eadb7cd1d1456bf7163fe2c15e3f\",\"dweb:/ipfs/QmaG6x1SZP7j6d7UR4AgZFSR3qKu8bhgw8PXJ7eT2jtsKp\"]}},\"version\":1}",
+					"metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"addNFT\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"checktotalNFT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"deleteNFT\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"numberofNFT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/NFTcount.sol\":\"NFTcount\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":false,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/NFTcount.sol\":{\"keccak256\":\"0xa759b6e588e6fce9c0a96d66f0b971f87167bd6be1a78880d1e825049af2a06a\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://b1c62230c78c564f851c301c6c47b79bf221eadb7cd1d1456bf7163fe2c15e3f\",\"dweb:/ipfs/QmaG6x1SZP7j6d7UR4AgZFSR3qKu8bhgw8PXJ7eT2jtsKp\"]}},\"version\":1}",
 					"storageLayout": {
 						"storage": [
 							{

@@ -59,9 +59,9 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"datatypes.sol": "NFTcount"
+			"solidity practice/NFTcount.sol": "NFTcount"
 		},
-		"evmVersion": "osaka",
+		"evmVersion": "paris",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
@@ -73,11 +73,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"datatypes.sol": {
-			"keccak256": "0x7904b2bb9b22181bce49019a05afc49fc69d806ca4101ebf3dc8749f96e3a87d",
+		"solidity practice/NFTcount.sol": {
+			"keccak256": "0xa759b6e588e6fce9c0a96d66f0b971f87167bd6be1a78880d1e825049af2a06a",
+			"license": "MIT",
 			"urls": [
-				"bzz-raw://1b996b4532e7426b1b34274878321821ba05a26acd60e6b988e020aa94f5f369",
-				"dweb:/ipfs/QmZhp6Lg2LTzYoEkTNVUaVCQtDAwuP4JSPPjRQQg7u3siP"
+				"bzz-raw://b1c62230c78c564f851c301c6c47b79bf221eadb7cd1d1456bf7163fe2c15e3f",
+				"dweb:/ipfs/QmaG6x1SZP7j6d7UR4AgZFSR3qKu8bhgw8PXJ7eT2jtsKp"
 			]
 		}
 	},

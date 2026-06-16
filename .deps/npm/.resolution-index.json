@@ -279,6 +279,30 @@
       }
     }
   },
+  "contracts/NFTcount.sol": {
+    "__sources__": {
+      "contracts/NFTcount.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8;\r\n\r\ncontract NFTcount{\r\n    uint256 public numberofNFT;\r\n\r\n    //Check total number of NFT\r\n    function checktotalNFT() public view returns(uint256){\r\n        return numberofNFT;\r\n    }\r\n\r\n    //Increment the nft number\r\n    function addNFT() public{\r\n        numberofNFT += 1;\r\n    }\r\n\r\n    //Decrement the nft number\r\n    function deleteNFT() public{\r\n        numberofNFT -= 1;\r\n    }\r\n}",
+        "file": "contracts/NFTcount.sol"
+      }
+    }
+  },
+  "solidity practice/NFTcount.sol": {
+    "__sources__": {
+      "solidity practice/NFTcount.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8;\r\n\r\ncontract NFTcount{\r\n    uint256 public numberofNFT;\r\n\r\n    //Check total number of NFT\r\n    function checktotalNFT() public view returns(uint256){\r\n        return numberofNFT;\r\n    }\r\n\r\n    //Increment the nft number\r\n    function addNFT() public{\r\n        numberofNFT += 1;\r\n    }\r\n\r\n    //Decrement the nft number\r\n    function deleteNFT() public{\r\n        numberofNFT -= 1;\r\n    }\r\n}",
+        "file": "solidity practice/NFTcount.sol"
+      }
+    }
+  },
+  "contracts/hello.sol": {
+    "__sources__": {
+      "contracts/hello.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.18;\r\n\r\ncontract Deal{\r\n\r\n    string public hey;\r\n    uint public num;\r\n\r\n    constructor(string memory _hey, uint _num){\r\n        hey = _hey;\r\n        num = _num;\r\n    }\r\n\r\n}\r\n\r\n",
+        "file": "contracts/hello.sol"
+      }
+    }
+  },
   "solidity practice/nftcount.sol": {
     "__sources__": {
       "solidity practice/nftcount.sol": {
