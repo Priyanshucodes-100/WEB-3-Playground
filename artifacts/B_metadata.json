@@ -6,16 +6,30 @@
 	"output": {
 		"abi": [
 			{
-				"inputs": [],
-				"name": "foo",
-				"outputs": [
+				"anonymous": false,
+				"inputs": [
 					{
+						"indexed": false,
 						"internalType": "string",
-						"name": "",
+						"name": "messagae",
 						"type": "string"
 					}
 				],
-				"stateMutability": "pure",
+				"name": "Log",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "bar",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "foo",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			}
 		],
@@ -32,7 +46,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/Inheritance.sol": "B"
+			"solidity practice/Super.sol": "B"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -46,12 +60,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/Inheritance.sol": {
-			"keccak256": "0xafb2c885711e2081b7fdcd1d9723d75c3abee4a342b4b5bbba9b2688c1d60a20",
+		"solidity practice/Super.sol": {
+			"keccak256": "0x7638570c725ed596eafca15d7e79aff5bf122c6dc865e4bac61791be1ac73a0d",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://73178228cc77f41653f5b54d4acc077d60b8239168a4b0c7d2d37422fcff642d",
-				"dweb:/ipfs/QmVciHEWjbvEQpwVnWKavAYMsu9iAneiMYFaTSKihYcfdu"
+				"bzz-raw://88db7f79b6161c187eb7ff82022a627372109cba43284372d956673475b19864",
+				"dweb:/ipfs/QmU2QnV9asCibXjgUHTzyTJdXEMairi3g8VhcNcaTW7zgP"
 			]
 		}
 	},

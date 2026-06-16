@@ -342,5 +342,13 @@
         "file": "solidity practice/Shoadowing_inheritance.sol"
       }
     }
+  },
+  "solidity practice/Super.sol": {
+    "__sources__": {
+      "solidity practice/Super.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n//super is used to call a function from the parent contract.\r\n//When a child contract overrides a parent's function, the parent's function is hidden.\r\n//If you still want to execute the parent's logic, use super.\r\n\r\ncontract A{\r\n    event Log(string messagae);\r\n\r\n    function foo() public virtual {\r\n        emit Log(\"A.foo called\");\r\n    }\r\n\r\n    function bar() public virtual {\r\n        emit Log(\"A.bar called\");\r\n    }\r\n}\r\n\r\ncontract B is A {\r\n    function foo() public virtual override{\r\n        emit Log(\"B.foo called\");\r\n        A.foo();\r\n\r\n    }\r\n\r\n    function bar() public virtual override{\r\n        emit Log(\"B.bar called\");\r\n        super.bar();\r\n    }\r\n\r\n}\r\n\r\ncontract C is A{\r\n    function foo() public virtual override {\r\n        emit Log(\"C.foo called\");\r\n        A.foo();\r\n    }\r\n\r\n    function bar() public virtual override {\r\n        emit Log(\"C.bar called\");\r\n        super.bar();\r\n\r\n    }\r\n\r\n}\r\n\r\ncontract D is B,C{\r\n    function foo() public override(B, C){\r\n        super.foo();\r\n    }\r\n\r\n    function bar()public override(B,C) {\r\n        super.bar();\r\n    }\r\n}",
+        "file": "solidity practice/Super.sol"
+      }
+    }
   }
 }
