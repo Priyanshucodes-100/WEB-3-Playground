@@ -66,11 +66,11 @@
 	},
 	"sources": {
 		"solidity practice/Event.sol": {
-			"keccak256": "0xbaec99fcd2cd08b38db19871d9232d10e8a2efed45386266f3c9b7daf218a1c6",
+			"keccak256": "0xfb6aa18064c7a30bf7a182e181cf1d156ac436f5eaba01ea9d820c6aa786602d",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://73789770feb663e7775e21f667aa07bd2310d8b1dd4c3dd541826ecb2dd5cac8",
-				"dweb:/ipfs/QmZuHMwic5nrqFnv1K14Bo193uW4aqzYU9jpdMACuM34Qd"
+				"bzz-raw://14dabd05bcb50169f156368d34bd3e5c0897e7bb63b64eb21a7f02fa6a43f643",
+				"dweb:/ipfs/QmbuRUNCiGVGbZBAdUY81n4bye4n5q9gfH21mUU1E3N72B"
 			]
 		}
 	},

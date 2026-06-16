@@ -16,3 +16,17 @@ contract Event {
         emit anotherlog();
     }
 }
+
+// | State Variable            | Event                            |
+// | ------------------------- | -------------------------------- |
+// | Stores data permanently   | Stores logs                      |
+// | Can be read by contract   | Cannot be read by contract later |
+// | Expensive                 | Cheaper                          |
+// | Used for application data | Used for notifications/history   |
+
+// event = log/notification.
+// emit = trigger the event.
+// Used for tracking important actions.
+// Cheaper than storing data.
+// Frontends and block explorers can listen to events.
+// indexed helps in searching/filtering logs.
