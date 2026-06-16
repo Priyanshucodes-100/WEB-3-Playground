@@ -68,7 +68,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"view.sol": "View"
+			"solidity practice/view.sol": "View"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -82,7 +82,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"view.sol": {
+		"solidity practice/view.sol": {
 			"keccak256": "0x9428ab36e942440ef83161c6d16e315274251b8adc71603b0f591861765507ef",
 			"license": "MIT",
 			"urls": [

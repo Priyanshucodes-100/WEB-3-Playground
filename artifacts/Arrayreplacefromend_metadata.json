@@ -58,7 +58,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"Replacearray.sol": "Arrayreplacefromend"
+			"solidity practice/Replacearray.sol": "Arrayreplacefromend"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -72,7 +72,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"Replacearray.sol": {
+		"solidity practice/Replacearray.sol": {
 			"keccak256": "0x4f5362360d31a7b3ce4c395642bae41fdccf8164f0ba5360c6f08325f0c01005",
 			"license": "MIT",
 			"urls": [

@@ -230,5 +230,37 @@
         "file": "solidity practice/Importstruct.sol"
       }
     }
+  },
+  "solidity practice/view.sol": {
+    "__sources__": {
+      "solidity practice/view.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract View{\r\n\r\n    uint256 public Num1 =5;\r\n    uint256 public Num2 =7;\r\n\r\n    function getdata()public returns (uint256 product, uint256 total, uint256 diff){\r\n\r\n        Num1 += 5;\r\n        \r\n        Num2 += 7;\r\n\r\n        product = Num1*Num2;\r\n        total = Num1+Num2;\r\n        diff = Num1-Num2;\r\n    }\r\n}\r\n\r\n//if we want to do any changes in state variable we cant use view\r\n//if we want to see the state variable we can use view .\r\n//view are free to be called without creating a transaction, and they do not consume gas when called from outside the contract.\r\n//view -> function can read blockchain state but cannot modify it.\r\n\r\n",
+        "file": "solidity practice/view.sol"
+      }
+    }
+  },
+  "solidity practice/Struct.sol": {
+    "__sources__": {
+      "solidity practice/Struct.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Structexample{\r\n\r\n    //define a struct named 'Person'\r\n\r\n    struct Person {\r\n\r\n        string name;\r\n        uint256 age;\r\n    }\r\n    Person public myPerson;\r\n\r\n\r\n    function setPerson(string memory _name, uint256 _age) public {\r\n        myPerson = Person(_name, _age);\r\n    }\r\n\r\n    function getPerson()public view returns (string memory, uint256){\r\n        return (myPerson.name, myPerson.age);\r\n    }\r\n}\r\n",
+        "file": "solidity practice/Struct.sol"
+      }
+    }
+  },
+  "solidity practice/Replacearray.sol": {
+    "__sources__": {
+      "solidity practice/Replacearray.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.29;\r\n\r\ncontract Arrayreplacefromend {\r\n    uint[] public arr;\r\n\r\n    function remove (uint index)public {\r\n\r\n        arr[index] = arr[arr.length -1];\r\n        arr.pop();\r\n    }\r\n\r\n    function test()public{\r\n        arr = [1,2,3,4];\r\n\r\n        remove(1);\r\n        assert(arr.length == 3);\r\n        assert(arr[0] == 1);\r\n        assert(arr[1] == 4);\r\n        assert(arr[2] == 3);\r\n\r\n        remove(2);\r\n        assert(arr.length == 2);\r\n        assert(arr[0] == 1);\r\n        assert(arr[1] == 4);\r\n    }\r\n}",
+        "file": "solidity practice/Replacearray.sol"
+      }
+    }
+  },
+  "solidity practice/Datalocation.sol": {
+    "__sources__": {
+      "solidity practice/Datalocation.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n//Data location 3 TYPES\r\n//1.Storage\r\n//2.Memory\r\n//3.Call data\r\n\r\n//In storage when we defined data in storage that data is stored on a blockchain\r\n//the data defined in the memory that data will exist in the function\r\n//the data defined in calldata will be an argument.\r\n\r\ncontract Datatlocation{\r\n    uint[] public arr;\r\n    mapping(uint => address) map;\r\n    struct MyStruct{\r\n        uint foo;\r\n    }\r\n    mapping(uint => MyStruct) myStructs;\r\n\r\n    function f() public {\r\n\r\n        _f(arr, map, myStructs[1]);\r\n        MyStruct storage myStruct = myStructs[1];\r\n        MyStruct memory myMemStruct = MyStruct(0);\r\n    }\r\n\r\n    function _f(\r\n        uint[] storage _arr,\r\n        mapping(uint => address) storage _map,\r\n        MyStruct storage _myStruct\r\n    ) internal {\r\n\r\n    }\r\n\r\n    function g(uint[] memory _arr)public returns (uint[]memory){\r\n\r\n    }\r\n\r\n    function h(uint[] calldata _arr) external{\r\n        \r\n    }\r\n}",
+        "file": "solidity practice/Datalocation.sol"
+      }
+    }
   }
 }
