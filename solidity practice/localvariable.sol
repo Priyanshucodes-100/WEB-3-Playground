@@ -17,6 +17,6 @@ contract LocalVariableExample {
         // Updating state variable based on the calculation
         stateVariable = result;
 
-        // You can use local variables for other operations within the function...
+        // You can use local variables for other operations within the function....
     }
 }

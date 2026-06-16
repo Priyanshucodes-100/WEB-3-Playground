@@ -18,3 +18,4 @@ contract Main {
         return (myPerson.name, myPerson.age);
     }
 }
+//same as importenum.

@@ -88,11 +88,11 @@
 	},
 	"sources": {
 		"solidity practice/Importstruct.sol": {
-			"keccak256": "0x36a86709f6062c732285c0fb6c6e51fbba20fb762fa5820991fe494b3e8cfc04",
+			"keccak256": "0x79a6177e98c4a6613438ea58e4342cc5cc4d0fa27a80d65eb2990ee9e5751afc",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://b93e5bad19af297109ffbdd9a799fbc7a35347935653fe72d9fbfcc16f0216d3",
-				"dweb:/ipfs/QmedU8wX1vLTazSN2DvrMLkCjRaga9VdiibazWaKd2HQGo"
+				"bzz-raw://1d1932b7c2e09b4819c31c73ad3e37b17ef57ecae76887055fff261832cfd113",
+				"dweb:/ipfs/QmPjUGiRaMAdGaEUx1THVkdARgTkBrg8tEYwfsAL99Gp8X"
 			]
 		}
 	},

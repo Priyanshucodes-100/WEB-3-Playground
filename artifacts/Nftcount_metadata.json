@@ -59,9 +59,9 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"nftcount.sol": "Nftcount"
+			"solidity practice/nftcount.sol": "Nftcount"
 		},
-		"evmVersion": "osaka",
+		"evmVersion": "paris",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
@@ -73,7 +73,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"nftcount.sol": {
+		"solidity practice/nftcount.sol": {
 			"keccak256": "0xabbb416d3ee7162f62522229dc88ffe0bafd463939727f4a5bedfd4ddc1e5a52",
 			"urls": [
 				"bzz-raw://985c3835747ea608ce16070cbd9c832772d3735425cd7fe5d6d5e93105a7437b",

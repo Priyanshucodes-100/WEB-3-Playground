@@ -223,14 +223,6 @@
       }
     }
   },
-  "solidity practice/Importstruct.sol": {
-    "__sources__": {
-      "solidity practice/Importstruct.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\ncontract Main {\r\n\r\n    struct Person {\r\n        string name;\r\n        uint256 age;\r\n    }\r\n\r\n    Person public myPerson;\r\n\r\n    function setPerson(string memory _name, uint256 _age) public {\r\n        myPerson = Person(_name, _age);\r\n    }\r\n\r\n    function getPerson() public view returns (string memory, uint256) {\r\n        return (myPerson.name, myPerson.age);\r\n    }\r\n}",
-        "file": "solidity practice/Importstruct.sol"
-      }
-    }
-  },
   "solidity practice/view.sol": {
     "__sources__": {
       "solidity practice/view.sol": {
@@ -260,6 +252,38 @@
       "solidity practice/Datalocation.sol": {
         "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n//Data location 3 TYPES\r\n//1.Storage\r\n//2.Memory\r\n//3.Call data\r\n\r\n//In storage when we defined data in storage that data is stored on a blockchain\r\n//the data defined in the memory that data will exist in the function\r\n//the data defined in calldata will be an argument.\r\n\r\ncontract Datatlocation{\r\n    uint[] public arr;\r\n    mapping(uint => address) map;\r\n    struct MyStruct{\r\n        uint foo;\r\n    }\r\n    mapping(uint => MyStruct) myStructs;\r\n\r\n    function f() public {\r\n\r\n        _f(arr, map, myStructs[1]);\r\n        MyStruct storage myStruct = myStructs[1];\r\n        MyStruct memory myMemStruct = MyStruct(0);\r\n    }\r\n\r\n    function _f(\r\n        uint[] storage _arr,\r\n        mapping(uint => address) storage _map,\r\n        MyStruct storage _myStruct\r\n    ) internal {\r\n\r\n    }\r\n\r\n    function g(uint[] memory _arr)public returns (uint[]memory){\r\n\r\n    }\r\n\r\n    function h(uint[] calldata _arr) external{\r\n        \r\n    }\r\n}",
         "file": "solidity practice/Datalocation.sol"
+      }
+    }
+  },
+  "solidity practice/Importstruct.sol": {
+    "__sources__": {
+      "solidity practice/Importstruct.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\ncontract Main {\r\n\r\n    struct Person {\r\n        string name;\r\n        uint256 age;\r\n    }\r\n\r\n    Person public myPerson;\r\n\r\n    function setPerson(string memory _name, uint256 _age) public {\r\n        myPerson = Person(_name, _age);\r\n    }\r\n\r\n    function getPerson() public view returns (string memory, uint256) {\r\n        return (myPerson.name, myPerson.age);\r\n    }\r\n}\r\n//same as importenum.",
+        "file": "solidity practice/Importstruct.sol"
+      }
+    }
+  },
+  "solidity practice/localvariable.sol": {
+    "__sources__": {
+      "solidity practice/localvariable.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\ncontract LocalVariableExample {\r\n    // State variable\r\n    uint256 public stateVariable;\r\n\r\n    // Function that uses local variables\r\n    function performCalculation(uint256 a, uint256 b) public {\r\n        // Local variables\r\n        uint256 result;\r\n        address sender = msg.sender;\r\n\r\n        // Performing a simple calculation\r\n        result = a + b;\r\n\r\n        // Updating state variable based on the calculation\r\n        stateVariable = result;\r\n\r\n        // You can use local variables for other operations within the function....\r\n    }\r\n}",
+        "file": "solidity practice/localvariable.sol"
+      }
+    }
+  },
+  "solidity practice/Mapping.sol": {
+    "__sources__": {
+      "solidity practice/Mapping.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Mapping{\r\n\r\n    mapping(address => uint)public myMap;\r\n\r\n    function get(address _addr)public view returns (uint){\r\n        return myMap[_addr];\r\n    }\r\n\r\n    function set(address _addr, uint _i)public {\r\n        myMap[_addr] = _i;\r\n    }\r\n\r\n    function remove(address _addr)public{\r\n        delete myMap[_addr];\r\n    }\r\n\r\n    }\r\n    contract NestedMapping{\r\n        mapping(address => mapping(uint => bool)) public nested;\r\n\r\n        function get(address _addr1, uint _i)public view returns(bool){\r\n            return nested[_addr1][_i];\r\n            \r\n        }\r\n\r\n        function set(\r\n            address _addr1,\r\n            uint _i,\r\n            bool _boo\r\n        )public {\r\n            nested[_addr1][_i] = _boo;\r\n        }\r\n    function remove(address _addr1, uint _i)public {\r\n        delete nested[_addr1][_i];\r\n    }\r\n}\r\n// We use mappings for fast storage and retrieval of data using a unique key such as an address, token ID, or user ID. \r\n// They are gas-efficient and commonly used for balances, ownership records, permissions, and voting systems.\r\n//assing uint to address meand uint => addr.",
+        "file": "solidity practice/Mapping.sol"
+      }
+    }
+  },
+  "solidity practice/nftcount.sol": {
+    "__sources__": {
+      "solidity practice/nftcount.sol": {
+        "content": "//SPDX-License-identifier : MIT;\r\npragma solidity ^0.8.9;\r\n\r\ncontract Nftcount{\r\n\r\n    uint256 public numberofNFT;\r\n\r\n    function checktotalNFT()public view returns (uint256){\r\n        return numberofNFT;\r\n    }\r\n//  returns\r\n// In the function header (declaration)\r\n// Tells the compiler what type the function will give back\r\n// //return\r\n// Inside the function body\r\n// Actually sends back the value when the function runs\r\n\r\n\r\n    function addNFT() public{\r\n        numberofNFT += 1;\r\n    }\r\n\r\n    function deleteNFT() public{\r\n        numberofNFT -= 1;\r\n    }\r\n    }\r\n\r\n",
+        "file": "solidity practice/nftcount.sol"
       }
     }
   }

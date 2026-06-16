@@ -88,7 +88,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"Mapping.sol": "Mapping"
+			"solidity practice/Mapping.sol": "Mapping"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -102,12 +102,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"Mapping.sol": {
-			"keccak256": "0xb25c2d616b8e85db2f7e328ed3402b4ca684ddc5d3edf19d9672b0b136191aa2",
+		"solidity practice/Mapping.sol": {
+			"keccak256": "0x85a28a174fe4dd9fc3be155b94d154c2dafef23dbeac79bf4318a6bc5b51a426",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://05421116461902dd542c339ded6b13003d7788b923704f3eeb3edc2d851ac704",
-				"dweb:/ipfs/QmPV1BxZgMKr6SvbN7AHwzgwwzz4oCprcWJGxoUiZGnqgu"
+				"bzz-raw://55692662ccacfd8235a68ecf8507bffc44f98fef4cc384f5d5e0b907ebb33e2f",
+				"dweb:/ipfs/QmabQeZaQiAftXAZ5vV4MXETQ3cX1UXoRVhPSY5zGxxJFv"
 			]
 		}
 	},

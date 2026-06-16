@@ -50,9 +50,9 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"localvariable.sol": "LocalVariableExample"
+			"solidity practice/localvariable.sol": "LocalVariableExample"
 		},
-		"evmVersion": "osaka",
+		"evmVersion": "paris",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
@@ -64,12 +64,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"localvariable.sol": {
-			"keccak256": "0x06d4b92dab201b26196a23103883fa76a70368f9e67ff39a7c3ec396b773755a",
+		"solidity practice/localvariable.sol": {
+			"keccak256": "0xaa1e080cb645f1ecc3d93b22e6a6115ef0a5146c085abbb0928bf4a09d61ef30",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://52b45b71bdec18fbb3fa91f6c98f0704ef2b533fb31fe9879d16c8da3ca91bad",
-				"dweb:/ipfs/QmSLnJNp3ruUwrw53jJCdSvoz8e2F5qq7iVcqjMjV5kQmL"
+				"bzz-raw://91e122d5d43b149f5078f305ee4c397ccfd497b03e5d73e528f7e3d434f9ccd7",
+				"dweb:/ipfs/QmRCwdRQ69K2Dz7DivL6AwQ2FsuF1LXsXQowLJ7yMRsx96"
 			]
 		}
 	},
