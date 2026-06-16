@@ -7,7 +7,12 @@
 		"abi": [
 			{
 				"inputs": [],
-				"name": "foo",
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "getname",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -15,7 +20,20 @@
 						"type": "string"
 					}
 				],
-				"stateMutability": "pure",
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "name",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
 				"type": "function"
 			}
 		],
@@ -32,7 +50,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/Inheritance.sol": "C"
+			"solidity practice/Shoadowing_inheritance.sol": "C"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -46,12 +64,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/Inheritance.sol": {
-			"keccak256": "0xafb2c885711e2081b7fdcd1d9723d75c3abee4a342b4b5bbba9b2688c1d60a20",
+		"solidity practice/Shoadowing_inheritance.sol": {
+			"keccak256": "0x22d5344c7ac760fe0dca9fe5e58dd820d1e91fe626917d6c638e8a10ccd88050",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://73178228cc77f41653f5b54d4acc077d60b8239168a4b0c7d2d37422fcff642d",
-				"dweb:/ipfs/QmVciHEWjbvEQpwVnWKavAYMsu9iAneiMYFaTSKihYcfdu"
+				"bzz-raw://1e1b620e0953fc283f11d3590ee0f949046560ce57803d0a01cd09a0eab661ba",
+				"dweb:/ipfs/QmV2poQVS5BqQQjHfXvdwGmE7gQ5N7NsnsB5LUTFGqypew"
 			]
 		}
 	},

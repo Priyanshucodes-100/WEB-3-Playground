@@ -334,5 +334,13 @@
         "file": "solidity practice/Inheritance.sol"
       }
     }
+  },
+  "solidity practice/Shoadowing_inheritance.sol": {
+    "__sources__": {
+      "solidity practice/Shoadowing_inheritance.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\ncontract A{\r\n    string public name = \"contract A\";\r\n\r\n    function getname() public view returns (string memory){\r\n        return name;\r\n    }\r\n}\r\n//shadowing is disallowed in solidity 0.6\r\n//this will not compile\r\n//contract B is A{\r\n    //string public name = \"contract B\";\r\n    //}\r\n\r\n    contract C is A{\r\n        //This is the correct way to override inherited state variables.\r\n        constructor(){\r\n            name = \"contract C\";\r\n            }\r\n    }",
+        "file": "solidity practice/Shoadowing_inheritance.sol"
+      }
+    }
   }
 }
