@@ -310,5 +310,13 @@
         "file": "solidity practice/nftcount.sol"
       }
     }
+  },
+  "solidity practice/function2.sol": {
+    "__sources__": {
+      "solidity practice/function2.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\ncontract Function{\r\n    //functions can return multiple values.\r\n    function returnmany()\r\n    public \r\n    pure \r\n    returns(\r\n        uint,\r\n        bool,\r\n        uint\r\n    )\r\n    {\r\n        return (1,true,2);\r\n    }\r\n    //returns value can be named\r\n    function named()\r\n    public pure returns(\r\n        uint x,\r\n        bool b,\r\n        uint y\r\n    )\r\n    {\r\n        return (1,true,2);\r\n\r\n    }\r\n\r\n    //return value can be assigned to their name.\r\n    //in this case the return statement can be omitted.\r\n\r\n    function assigned()\r\n    public\r\n    pure \r\n    returns(\r\n        uint x,\r\n        bool b,\r\n        uint y\r\n    )\r\n    {\r\n        x = 1;\r\n        b = true;\r\n        y = 2;\r\n    }\r\n\r\n    //use destructing assignment when calling another\r\n    // function that returns multiple values.\r\n\r\n    function destructingassignments()\r\n    public \r\n    pure \r\n    returns (\r\n        uint,\r\n        bool,\r\n        uint,\r\n        uint,\r\n        uint\r\n    )\r\n    {\r\n        (uint i, bool b, uint j) = returnmany();\r\n\r\n        //values can be left out.\r\n\r\n        (uint x, uint y) = (4,5,6 );\r\n\r\n        return (i,b,j,x,y);\r\n    }\r\n\r\n    //cannot use map for either uinput or output\r\n    //can use array for input\r\nuint[] public arr;\r\n}\r\nfunction arrayinput(uint[] memory _arr)public {}\r\n\r\n//can use array for output\r\n\r\n\r\nfunction arrayoutput() public view  returns (uint[] memory){\r\n    return arr;\r\n\r\n}\r\n//call function with key-value inputs\r\ncontract XYZ {\r\n    function somefunctionwithmanyinputs(\r\n        uint x,\r\n        uint y,\r\n        uint z,\r\n        address a,\r\n        bool b,\r\n        string memory c\r\n    ) public pure returns (uint) {\r\n        return x + y + z;\r\n    }\r\n\r\n    function callfunc() external pure returns (uint) {\r\n        return somefunctionwithmanyinputs({\r\n            a: address(0),\r\n            b: true,\r\n            c: \"c\",\r\n            x: 1,\r\n            y: 2,\r\n            z: 3\r\n        });\r\n    }\r\n}",
+        "file": "solidity practice/function2.sol"
+      }
+    }
   }
 }

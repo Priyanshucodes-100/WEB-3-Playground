@@ -6,53 +6,105 @@
 	"output": {
 		"abi": [
 			{
-				"inputs": [
-					{
-						"internalType": "uint256",
-						"name": "_a",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "_b",
-						"type": "uint256"
-					}
-				],
-				"name": "adddata",
+				"inputs": [],
+				"name": "assigned",
 				"outputs": [
 					{
 						"internalType": "uint256",
-						"name": "",
+						"name": "x",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "b",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "y",
 						"type": "uint256"
 					}
 				],
-				"stateMutability": "nonpayable",
+				"stateMutability": "pure",
 				"type": "function"
 			},
 			{
 				"inputs": [],
-				"name": "getdata",
+				"name": "destructingassignments",
 				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
 					{
 						"internalType": "uint256",
 						"name": "",
 						"type": "uint256"
 					}
 				],
-				"stateMutability": "view",
+				"stateMutability": "pure",
 				"type": "function"
 			},
 			{
-				"inputs": [
+				"inputs": [],
+				"name": "named",
+				"outputs": [
 					{
 						"internalType": "uint256",
-						"name": "_hey",
+						"name": "x",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "b",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "y",
 						"type": "uint256"
 					}
 				],
-				"name": "updatedata",
-				"outputs": [],
-				"stateMutability": "nonpayable",
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "returnmany",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "pure",
 				"type": "function"
 			}
 		],
@@ -69,9 +121,9 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"funtions.sol": "Function"
+			"solidity practice/function2.sol": "Function"
 		},
-		"evmVersion": "osaka",
+		"evmVersion": "paris",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
@@ -83,11 +135,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"funtions.sol": {
-			"keccak256": "0x0749d4caf162f8429bcbd8ab3998bc376146219a9fa73f1d3ed205ad438b221a",
+		"solidity practice/function2.sol": {
+			"keccak256": "0x29d3964336fd1c8902b6f5b0b1da365e286bac6ce336ffbbcf1776f2daf8c12d",
+			"license": "MIT",
 			"urls": [
-				"bzz-raw://ceca15f33a8e98cb0141de75a1f99ed5eef1f01667ec6f8713d5443ec82531c0",
-				"dweb:/ipfs/QmRNpRZe8xgUCGrRQrnajQXzdL6zDArWuTJgxmKiJ3fFi5"
+				"bzz-raw://49bc5ab65811ef400c6fa6423232a827f2e7f16b225dc966b2ae7109cf53e889",
+				"dweb:/ipfs/Qmdw4XjusVMcK6mSdDydJDACDtPX9E2oRrwXCGcCypq6sr"
 			]
 		}
 	},
