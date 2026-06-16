@@ -350,5 +350,13 @@
         "file": "solidity practice/Super.sol"
       }
     }
+  },
+  "solidity practice/Visibility.sol": {
+    "__sources__": {
+      "solidity practice/Visibility.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\n////VISISBILTY\r\n    //Functions and state variables have to declare where they are accessible by other contracts.\r\n    //Functions can be declared as \r\n\r\n    //Public - any contract and account can call\r\n    //Private - only inside the contract that defines the function\r\n    //internal -Only inside contract that inherits an internal function\r\n    //external - only other contracts and accounts can call\r\n\r\n    contract Base {\r\n        //Private function can only be called\r\n        //inside this contract\r\n        //contracts that inherit thiscontract cannot call this function.\r\n\r\n        function privatefunc() private pure returns (string memory){\r\n            return \"private function called\";\r\n        }\r\n\r\n        function testprivatefunc()public pure returns (string memory){\r\n            return privatefunc();\r\n        }\r\n\r\n        function internalfunc() internal pure returns (string memory){\r\n            return \"internal function called\";\r\n        }\r\n\r\n        function testinternalfunc() public pure virtual returns (string memory){\r\n            return internalfunc();\r\n        }\r\n\r\n        function publicfunc() public pure returns (string memory){\r\n            return \"public function called\";\r\n        }\r\n\r\n        function externalfunc()external pure returns (string memory){\r\n            return \"external function called\";\r\n        }\r\n\r\n        string private privatevar = \"my private var\";\r\n        string internal internalvar = \"my internal variable\";\r\n        string public publicvar = \"my public var\";\r\n\r\n        //state variable cannot be external so this code wont compile.\r\n        //string external externalVar =\"my external variabl\r\n    }\r\n\r\n    contract child is Base{\r\n        function testinternalfunc()public pure override returns(string memory){\r\n            return internalfunc();\r\n        }\r\n    }",
+        "file": "solidity practice/Visibility.sol"
+      }
+    }
   }
 }
