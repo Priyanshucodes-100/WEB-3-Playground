@@ -326,5 +326,13 @@
         "file": "solidity practice/Event.sol"
       }
     }
+  },
+  "solidity practice/Inheritance.sol": {
+    "__sources__": {
+      "solidity practice/Inheritance.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\ncontract A{\r\n    function foo() public pure virtual returns (string memory){\r\n        return \"A\";\r\n    }\r\n    //contracts inherit other contract by using the keyword 'is'.\r\n\r\n}\r\ncontract B is A{\r\n    //override A.foo( )\r\n    function foo() public pure virtual override returns (string memory){\r\n        return \"B\";\r\n    }\r\n}\r\n    \r\ncontract C is A{\r\n    //override A.foo()\r\n    function foo() public pure virtual override returns(string memory){\r\n        return \"C\";\r\n    }\r\n}\r\n\r\n//contracts can inherit from multiple parent contracts.\r\n//when a function is called that is defined multiple times in\r\n// different contracts, parent contracts are searched from \r\n//right to left, and in depth-first manneer.\r\ncontract D is B,C{\r\n    //D.foo() returns \"C\"\r\n    //Since C is the right most parent contract with function foo()\r\n    function foo() public pure override(B,C)returns (string memory){\r\n        return super.foo();\r\n    }\r\n}\r\n\r\ncontract E is C,B{\r\n    //E.foo() returns \"B\"\r\n    //Since B is the right most parent contract with function foo()\r\n    function foo()public pure override(C,B) returns(string memory){\r\n        return super.foo();\r\n    }\r\n}\r\n\r\n//Inheritance must be ordered from \"most base-like\" to \"most-derived\".\r\n//swapping the order of A and B will throw compilation error.\r\n\r\ncontract F is A,B{\r\n    function foo() public pure override(A,B) returns (string memory){\r\n        return super.foo();\r\n    }\r\n}",
+        "file": "solidity practice/Inheritance.sol"
+      }
+    }
   }
 }
