@@ -1,0 +1,66 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "count",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "increment",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"solidity practice/Interface.sol": "Counter"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"solidity practice/Interface.sol": {
+			"keccak256": "0xc4def5af7ed0ddeddfd38350269198d553396ed18ed402e442e0c3f62b34fb46",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7a7a29fa853a515fd3fc61aede8c7eaf24f60b6fdde9b89e313dc749e1d3103e",
+				"dweb:/ipfs/QmcFyhhGSWDRG1YeuHiYCcf5RGVFjfPCh6dq7Z44WP3xiL"
+			]
+		}
+	},
+	"version": 1
+}
