@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "result",
+						"type": "uint256"
+					}
+				],
+				"name": "onDone",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"solidity practice/fallback_and_callfunction.sol": "ICallerCallback"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"solidity practice/fallback_and_callfunction.sol": {
+			"keccak256": "0x6a9facaebc38aa3f618d1d2fc169b6729803fe8aa203e5c55cc22fb0e333d670",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7b4532bfc6538642d56202e5c3547536a327ac70233c9f6e087aec0a5857d59f",
+				"dweb:/ipfs/Qma3jnT8i1kpbY3f9eAy6i8RznHzdBfFGp9UZV5LbqpFwU"
+			]
+		}
+	},
+	"version": 1
+}

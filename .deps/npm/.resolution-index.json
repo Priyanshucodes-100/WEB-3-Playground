@@ -385,5 +385,13 @@
         "file": "solidity practice/Sendether.sol"
       }
     }
+  },
+  "solidity practice/fallback_and_callfunction.sol": {
+    "__sources__": {
+      "solidity practice/fallback_and_callfunction.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\n// receive()  = ETH sent with EMPTY calldata\r\n// fallback() = unknown function OR data that does not match any function\r\n// call()       = low-level manual call to another contract\r\n\r\ncontract FallbackDemo {\r\n    uint256 public totalEth;\r\n    address public lastSender;\r\n    bytes public lastCalldata;\r\n    string public lastHit;\r\n\r\n    // Plain ETH send (no function name)\r\n    receive() external payable {\r\n        totalEth += msg.value;\r\n        lastSender = msg.sender;\r\n        lastHit = \"receive\";\r\n    }\r\n\r\n    // Unknown function call\r\n    fallback() external payable {\r\n        lastCalldata = msg.data;\r\n        lastSender = msg.sender;\r\n        lastHit = \"fallback\";\r\n        if (msg.value > 0) {\r\n            totalEth += msg.value;\r\n        }\r\n    }\r\n\r\n    // Normal function (for comparison)\r\n    function deposit() public payable {\r\n        totalEth += msg.value;\r\n        lastHit = \"deposit\";\r\n    }\r\n}\r\n\r\ncontract CallDemo {\r\n    // HIGH-LEVEL call (typed, safe)\r\n    function highLevelDeposit(address payable target) external payable {\r\n        require(msg.value > 0, \"Send ETH\");\r\n        FallbackDemo(target).deposit{value: msg.value}();\r\n    }\r\n\r\n    // LOW-LEVEL call() — encode deposit() manually\r\n    function lowLevelDeposit(address payable target) external payable {\r\n        require(msg.value > 0, \"Send ETH\");\r\n        bytes memory data = abi.encodeWithSignature(\"deposit()\");\r\n        (bool ok, ) = target.call{value: msg.value}(data);\r\n        require(ok, \"call failed\");\r\n    }\r\n\r\n    // call() fake function -> triggers fallback() on target\r\n    function triggerFallback(address payable target) external payable {\r\n        bytes memory data = abi.encodeWithSignature(\"notARealFunction()\");\r\n        (bool ok, ) = target.call{value: msg.value}(data);\r\n        require(ok, \"call failed\");\r\n    }\r\n\r\n    // call() empty data + ETH -> triggers receive() on target\r\n    function sendEthToReceive(address payable target) external payable {\r\n        require(msg.value > 0, \"Send ETH\");\r\n        (bool ok, ) = target.call{value: msg.value}(\"\");\r\n        require(ok, \"call failed\");\r\n    }\r\n}",
+        "file": "solidity practice/fallback_and_callfunction.sol"
+      }
+    }
   }
 }
