@@ -54,11 +54,11 @@
 	},
 	"sources": {
 		"solidity practice/Interface.sol": {
-			"keccak256": "0xc4def5af7ed0ddeddfd38350269198d553396ed18ed402e442e0c3f62b34fb46",
+			"keccak256": "0xcc595bfe75783ea3653c44465ada6e4f49b0da99a7bbfbe1299beea181f835ba",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://7a7a29fa853a515fd3fc61aede8c7eaf24f60b6fdde9b89e313dc749e1d3103e",
-				"dweb:/ipfs/QmcFyhhGSWDRG1YeuHiYCcf5RGVFjfPCh6dq7Z44WP3xiL"
+				"bzz-raw://22c448f86e6188750de331a03164f9f0b53b83c3b247809f955c8fc97fec0a93",
+				"dweb:/ipfs/QmQuKLTVG3XFDLyug4TmS5hSFDfHpQ3HSEx7MKjEQX4aSS"
 			]
 		}
 	},

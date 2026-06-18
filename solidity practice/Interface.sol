@@ -83,3 +83,4 @@ contract UniswapExample {
         return (reserve0, reserve1);
     }
 }
+//An interface in Solidity is a blueprint that declares the external functions of another contract, allowing different smart contracts to communicate without knowing each other's internal implementation.
