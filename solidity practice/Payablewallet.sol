@@ -62,3 +62,22 @@ contract PayableWallet {
         return balances[msg.sender];
     }
 }
+
+//  Two different “balances”
+// What	                  Where	                            Function
+
+// Your ledger balance   balances[msg.sender] in storage    myBalance()
+
+// Contract’s real ETH     address(this).balance            contractBalance()    
+
+// They should match if logic is correct: total of all balances ≈ contractBalance.
+
+
+// payable + msg.value = receiving ETH
+// receive() = bare ETH transfers
+// Internal ledger (mapping) vs real ETH (address(this).balance)
+// Wei — always 18 zeros for 1 ETH
+// require — user-facing errors
+// emit — logging
+// Update state before external call — safe pattern
+// view — read-only functions
