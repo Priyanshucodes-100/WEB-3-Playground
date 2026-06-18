@@ -377,5 +377,13 @@
         "file": "solidity practice/Payablewallet.sol"
       }
     }
+  },
+  "solidity practice/Sendether.sol": {
+    "__sources__": {
+      "solidity practice/Sendether.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract SendEther {\r\n    function sendTo(address payable to) public payable {\r\n        require(msg.value > 0, \"Send some ETH\");\r\n        require(to != address(0), \"Invalid address\");\r\n\r\n        (bool ok, ) = to.call{value: msg.value}(\"\");\r\n        require(ok, \"Transfer failed\");\r\n    }\r\n\r\n    function getBalance() public view returns (uint256) {\r\n        return address(this).balance;\r\n    }\r\n\r\n    receive() external payable {}\r\n}",
+        "file": "solidity practice/Sendether.sol"
+      }
+    }
   }
 }
