@@ -386,14 +386,6 @@
       }
     }
   },
-  "solidity practice/external_vs_internal.sol": {
-    "__sources__": {
-      "solidity practice/external_vs_internal.sol": {
-        "content": "// +-------------+---------------------------+-----------------------------+----------------------------------+\r\n// | Keyword     | Outside contract?         | Inside same contract?       | Child contract (inheritance)?    |\r\n// +-------------+---------------------------+-----------------------------+----------------------------------+\r\n// | external    | Yes                       | Only via this.f() (rare)    | No (not directly)                |\r\n// | internal    | No                        | Yes                         | Yes                              |\r\n// | public      | Yes                       | Yes                         | Yes                              |\r\n// | private     | No                        | Yes                         | No                               |\r\n// +-------------+---------------------------+-----------------------------+----------------------------------+\r\n//\r\n// Variables: public | private | internal only (external NOT allowed on variables)\r\n// Default state variable visibility = internal",
-        "file": "solidity practice/external_vs_internal.sol"
-      }
-    }
-  },
   "solidity practice/Sendether.sol": {
     "__sources__": {
       "solidity practice/Sendether.sol": {
@@ -402,19 +394,27 @@
       }
     }
   },
-  "solidity practice/fallback.sol": {
-    "__sources__": {
-      "solidity practice/fallback.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\n// ARCHITECTURE:\r\n//\r\n//   [ User / Wallet ]\r\n//          |\r\n//          |  tx (data + optional ETH)\r\n//          v\r\n//   +-------------------+\r\n//   |  YOUR CONTRACT    |\r\n//   +-------------------+\r\n//          |\r\n//   Match real function?\r\n//          |\r\n//    YES  |  NO\r\n//    v    |    v\r\n// deposit |  ETH + empty? → receive()\r\n//         |  else         → fallback()\r\n\r\ncontract SimpleFallback {\r\n    uint256 public totalEth;\r\n    address public lastCaller;\r\n    string public lastAction;\r\n    bytes public lastData;\r\n\r\n    function deposit() public payable {\r\n        totalEth += msg.value;\r\n        lastCaller = msg.sender;\r\n        lastAction = \"deposit\";\r\n    }\r\n\r\n    receive() external payable {\r\n        totalEth += msg.value;\r\n        lastCaller = msg.sender;\r\n        lastAction = \"receive\";\r\n    }\r\n\r\n    fallback() external payable {\r\n        lastData = msg.data;\r\n        lastCaller = msg.sender;\r\n        lastAction = \"fallback\";\r\n        if (msg.value > 0) {\r\n            totalEth += msg.value;\r\n        }\r\n    }\r\n}pragma solidity ^0.8.30;\r\n\r\n// receive()  = ETH sent with EMPTY calldata\r\n// fallback() = unknown function OR data that does not match any function\r\n// call()       = low-level manual call to another contract\r\n\r\ncontract FallbackDemo {\r\n    uint256 public totalEth;\r\n    address public lastSender;\r\n    bytes public lastCalldata;\r\n    string public lastHit;\r\n\r\n    // Plain ETH send (no function name)\r\n    receive() external payable {\r\n        totalEth += msg.value;\r\n        lastSender = msg.sender;\r\n    }\r\n\r\n}\r\n\r\n\r\n//when we use fallback method ,and someone send ether in contract via transfer method or send method in that cas the minimum we have to pay is 2300eth.\r\n\r\n//fallback function must be declared as external\r\n\r\n",
-        "file": "solidity practice/fallback.sol"
-      }
-    }
-  },
   "solidity practice/callfunc.sol": {
     "__sources__": {
       "solidity practice/callfunc.sol": {
         "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\n// ARCHITECTURE:\r\n//\r\n//   [ Caller Contract ]\r\n//          |\r\n//          | encode function + args → bytes\r\n//          v\r\n//     target.call(data)\r\n//          |\r\n//          v\r\n//   [ Target Contract ]\r\n//          |\r\n//          | runs setValue(num)\r\n//          v\r\n//   returns (bool ok, bytes data)\r\n//          |\r\n//          v\r\n//   require(ok) in Caller\r\n\r\ncontract Target {\r\n    uint256 public value;\r\n\r\n    function setValue(uint256 _value) external {\r\n        value = _value;\r\n    }\r\n}\r\n\r\ncontract Caller {\r\n    // Easy way (high-level — not low-level call)\r\n    function highLevelSet(address target, uint256 num) external {\r\n        Target(target).setValue(num);\r\n    }\r\n\r\n    // Basic low-level call()\r\n    function lowLevelSet(address target, uint256 num) external {\r\n        bytes memory data = abi.encodeWithSignature(\"setValue(uint256)\", num);\r\n        (bool ok, ) = target.call(data);\r\n        require(ok, \"call failed\");\r\n    }\r\n\r\n    // call() + send ETH\r\n    function sendEth(address payable target) external payable {\r\n        require(msg.value > 0, \"Send ETH\");\r\n        (bool ok, ) = target.call{value: msg.value}(\"\");\r\n        require(ok, \"ETH send failed\");\r\n    }\r\n}\r\n\r\n\r\n// ┌─────────────┐\r\n// │   Caller    │\r\n// │ lowLevelSet │\r\n// └──────┬──────┘\r\n//        │ 1. encode \"setValue(42)\" → bytes\r\n//        │ 2. target.call(bytes)\r\n//        v\r\n// ┌─────────────┐\r\n// │   Target    │\r\n// │ setValue(42)│  → value = 42\r\n// └──────┬──────┘\r\n//        │ 3. returns ok = true\r\n//        v\r\n// ┌─────────────┐\r\n// │   Caller    │\r\n// │ require(ok) │\r\n// └─────────────┘",
         "file": "solidity practice/callfunc.sol"
+      }
+    }
+  },
+  "solidity practice/external_vs_internal.sol": {
+    "__sources__": {
+      "solidity practice/external_vs_internal.sol": {
+        "content": "// +-------------+---------------------------+-----------------------------+----------------------------------+\r\n// | Keyword     | Outside contract?         | Inside same contract?       | Child contract (inheritance)?    |\r\n// +-------------+---------------------------+-----------------------------+----------------------------------+\r\n// | external    | Yes                       | Only via this.f() (rare)    | No (not directly)                |\r\n// | internal    | No                        | Yes                         | Yes                              |\r\n// | public      | Yes                       | Yes                         | Yes                              |\r\n// | private     | No                        | Yes                         | No                               |\r\n// +-------------+---------------------------+-----------------------------+----------------------------------+\r\n//\r\n// Variables: public | private | internal only (external NOT allowed on variables)\r\n// Default state variable visibility = internal",
+        "file": "solidity practice/external_vs_internal.sol"
+      }
+    }
+  },
+  "solidity practice/fallback.sol": {
+    "__sources__": {
+      "solidity practice/fallback.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\n// ARCHITECTURE:\r\n//\r\n//   [ User / Wallet ]\r\n//          |\r\n//          |  tx (data + optional ETH)\r\n//          v\r\n//   +-------------------+\r\n//   |  YOUR CONTRACT    |\r\n//   +-------------------+\r\n//          |\r\n//   Match real function?\r\n//          |\r\n//    YES  |  NO\r\n//    v    |    v\r\n// deposit |  ETH + empty? → receive()\r\n//         |  else         → fallback()\r\n\r\ncontract SimpleFallback {\r\n    uint256 public totalEth;\r\n    address public lastCaller;\r\n    string public lastAction;\r\n    bytes public lastData;\r\n\r\n    function deposit() public payable {\r\n        totalEth += msg.value;\r\n        lastCaller = msg.sender;\r\n        lastAction = \"deposit\";\r\n    }\r\n\r\n    receive() external payable {\r\n        totalEth += msg.value;\r\n        lastCaller = msg.sender;\r\n        lastAction = \"receive\";\r\n    }\r\n\r\n    fallback() external payable {\r\n        lastData = msg.data;\r\n        lastCaller = msg.sender;\r\n        lastAction = \"fallback\";\r\n        if (msg.value > 0) {\r\n            totalEth += msg.value;\r\n        }\r\n    }\r\n}pragma solidity ^0.8.30;\r\n\r\n// receive()  = ETH sent with EMPTY calldata\r\n// fallback() = unknown function OR data that does not match any function\r\n// call()       = low-level manual call to another contract\r\n\r\ncontract FallbackDemo {\r\n    uint256 public totalEth;\r\n    address public lastSender;\r\n    bytes public lastCalldata;\r\n    string public lastHit;\r\n\r\n    // Plain ETH send (no function name)\r\n    receive() external payable {\r\n        totalEth += msg.value;\r\n        lastSender = msg.sender;\r\n    }\r\n\r\n}\r\n\r\n\r\n//when we use fallback method ,and someone send ether in contract via transfer method or send method in that cas the minimum we have to pay is 2300eth.\r\n\r\n//fallback function must be declared as external\r\n\r\n",
+        "file": "solidity practice/fallback.sol"
       }
     }
   }
