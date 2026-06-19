@@ -9,7 +9,7 @@
 				"inputs": [
 					{
 						"internalType": "address",
-						"name": "target",
+						"name": "otherAddr",
 						"type": "address"
 					},
 					{
@@ -18,7 +18,7 @@
 						"type": "uint256"
 					}
 				],
-				"name": "highLevelSet",
+				"name": "callByContractType",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
@@ -27,7 +27,7 @@
 				"inputs": [
 					{
 						"internalType": "address",
-						"name": "target",
+						"name": "otherAddr",
 						"type": "address"
 					},
 					{
@@ -36,22 +36,33 @@
 						"type": "uint256"
 					}
 				],
-				"name": "lowLevelSet",
-				"outputs": [],
+				"name": "callByInterface",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
 				"stateMutability": "nonpayable",
 				"type": "function"
 			},
 			{
 				"inputs": [
 					{
-						"internalType": "address payable",
-						"name": "target",
+						"internalType": "address",
+						"name": "otherAddr",
 						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "num",
+						"type": "uint256"
 					}
 				],
-				"name": "sendEth",
+				"name": "callByLowLevel",
 				"outputs": [],
-				"stateMutability": "payable",
+				"stateMutability": "nonpayable",
 				"type": "function"
 			}
 		],
@@ -68,7 +79,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/callfunc.sol": "Caller"
+			"solidity practice/Callanothercontract.sol": "Caller"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -82,12 +93,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/callfunc.sol": {
-			"keccak256": "0x253878dfb2594c381f6262832144105b73ce88250527abacdfa2799fb1fb04ce",
+		"solidity practice/Callanothercontract.sol": {
+			"keccak256": "0x4a7aea9667cc24694b724d4d2532bdb413d796e19186046cf67282a6e3e09036",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://9cd347486de8e7132ca8e04f2f04d0cb667cc7d91eaf46c894195f1e82b82624",
-				"dweb:/ipfs/QmYsfewL3Qh9rmvPJ5jDWG3YTQ2HURi4vH4cjfQDqc4SAt"
+				"bzz-raw://2dfdfd057268655b1b9ec687f664d65f10065cdb950650b382f00a804e4a35d9",
+				"dweb:/ipfs/QmVwRLAQb6aowoLZy6x1TwDphBiPQwYvkVJywaLc8T97kv"
 			]
 		}
 	},
