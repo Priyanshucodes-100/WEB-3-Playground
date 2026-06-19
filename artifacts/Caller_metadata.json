@@ -6,73 +6,37 @@
 	"output": {
 		"abi": [
 			{
-				"inputs": [],
-				"name": "callbackReceived",
-				"outputs": [
+				"inputs": [
 					{
-						"internalType": "bool",
-						"name": "",
-						"type": "bool"
+						"internalType": "address",
+						"name": "target",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "num",
+						"type": "uint256"
 					}
 				],
-				"stateMutability": "view",
+				"name": "highLevelSet",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			},
 			{
 				"inputs": [
 					{
 						"internalType": "address",
-						"name": "workerAddr",
+						"name": "target",
 						"type": "address"
 					},
 					{
 						"internalType": "uint256",
-						"name": "a",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "b",
+						"name": "num",
 						"type": "uint256"
 					}
 				],
-				"name": "highLevelCall",
-				"outputs": [],
-				"stateMutability": "nonpayable",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "lastResult",
-				"outputs": [
-					{
-						"internalType": "uint256",
-						"name": "",
-						"type": "uint256"
-					}
-				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
-				"inputs": [
-					{
-						"internalType": "address",
-						"name": "workerAddr",
-						"type": "address"
-					},
-					{
-						"internalType": "uint256",
-						"name": "a",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "b",
-						"type": "uint256"
-					}
-				],
-				"name": "lowLevelCall",
+				"name": "lowLevelSet",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
@@ -80,14 +44,14 @@
 			{
 				"inputs": [
 					{
-						"internalType": "uint256",
-						"name": "result",
-						"type": "uint256"
+						"internalType": "address payable",
+						"name": "target",
+						"type": "address"
 					}
 				],
-				"name": "onDone",
+				"name": "sendEth",
 				"outputs": [],
-				"stateMutability": "nonpayable",
+				"stateMutability": "payable",
 				"type": "function"
 			}
 		],
@@ -104,7 +68,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/fallback_and_callfunction.sol": "Caller"
+			"solidity practice/callfunc.sol": "Caller"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -118,12 +82,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/fallback_and_callfunction.sol": {
-			"keccak256": "0x6a9facaebc38aa3f618d1d2fc169b6729803fe8aa203e5c55cc22fb0e333d670",
+		"solidity practice/callfunc.sol": {
+			"keccak256": "0x253878dfb2594c381f6262832144105b73ce88250527abacdfa2799fb1fb04ce",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://7b4532bfc6538642d56202e5c3547536a327ac70233c9f6e087aec0a5857d59f",
-				"dweb:/ipfs/Qma3jnT8i1kpbY3f9eAy6i8RznHzdBfFGp9UZV5LbqpFwU"
+				"bzz-raw://9cd347486de8e7132ca8e04f2f04d0cb667cc7d91eaf46c894195f1e82b82624",
+				"dweb:/ipfs/QmYsfewL3Qh9rmvPJ5jDWG3YTQ2HURi4vH4cjfQDqc4SAt"
 			]
 		}
 	},

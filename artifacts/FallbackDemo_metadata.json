@@ -6,17 +6,6 @@
 	"output": {
 		"abi": [
 			{
-				"stateMutability": "payable",
-				"type": "fallback"
-			},
-			{
-				"inputs": [],
-				"name": "deposit",
-				"outputs": [],
-				"stateMutability": "payable",
-				"type": "function"
-			},
-			{
 				"inputs": [],
 				"name": "lastCalldata",
 				"outputs": [
@@ -101,11 +90,11 @@
 	},
 	"sources": {
 		"solidity practice/fallback.sol": {
-			"keccak256": "0x50fcecd7d4a259f487f03207c0170b4d0b223201eb11132b95f326a1d6896e8a",
+			"keccak256": "0x5620b96a9edc9401add3c508228c8c25e837d703901346cf6fcba90f14de91bd",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://fd5d4356990e1d66259dd655a3ea81e57cf6d22d78fd6eb3ed25077c73832bc5",
-				"dweb:/ipfs/QmQdZXsJ1FZ8EYrBmDpMxrSC9m5GQzeQMNWzfUVvYGxnnq"
+				"bzz-raw://5e8aebd3e9e66d2aea5f01e9ecf12e236c8d43bae916ec3e02acd1ba142708f7",
+				"dweb:/ipfs/QmUo2VLdipUc499GAKFH6yeMyL2x5zhZCUNDBDaPQ3xFZv"
 			]
 		}
 	},
