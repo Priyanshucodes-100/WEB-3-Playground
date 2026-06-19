@@ -417,5 +417,13 @@
         "file": "solidity practice/fallback.sol"
       }
     }
+  },
+  "solidity practice/Delegatecall.sol": {
+    "__sources__": {
+      "solidity practice/Delegatecall.sol": {
+        "content": "// delegatecall = use someone else’s code, but keep your own storage — the foundation of upgradeable smart contracts.\r\n// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Logic {\r\n    uint256 public value;\r\n\r\n    function setValue(uint256 _value) external {\r\n        value = _value; // delegatecall → writes to Proxy's storage\r\n    }\r\n\r\n    function addValue(uint256 _add) external {\r\n        value += _add;\r\n    }\r\n}\r\n\r\ncontract Proxy {\r\n    uint256 public value;\r\n    address public logicContract;\r\n\r\n    constructor(address _logic) {\r\n        logicContract = _logic;\r\n    }\r\n\r\n    function delegateSet(uint256 num) external {\r\n        (bool ok, ) = logicContract.delegatecall(\r\n            abi.encodeWithSignature(\"setValue(uint256)\", num)\r\n        );\r\n        require(ok, \"delegatecall failed\");\r\n    }\r\n\r\n    function delegateAdd(uint256 num) external {\r\n        (bool ok, ) = logicContract.delegatecall(\r\n            abi.encodeWithSignature(\"addValue(uint256)\", num)\r\n        );\r\n        require(ok, \"delegatecall failed\");\r\n    }\r\n\r\n    // Compare: normal call changes Logic, not Proxy\r\n    function normalCallSet(uint256 num) external {\r\n        Logic(logicContract).setValue(num);\r\n    }\r\n}",
+        "file": "solidity practice/Delegatecall.sol"
+      }
+    }
   }
 }
