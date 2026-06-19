@@ -86,7 +86,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/fallback_and_callfunction.sol": "FallbackDemo"
+			"solidity practice/fallback.sol": "FallbackDemo"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -100,12 +100,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/fallback_and_callfunction.sol": {
-			"keccak256": "0xfe7d62b31cdb6ca43b17f4bd2c8bb5282247f5343f6f4883f5c43af271ec50d4",
+		"solidity practice/fallback.sol": {
+			"keccak256": "0x50fcecd7d4a259f487f03207c0170b4d0b223201eb11132b95f326a1d6896e8a",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://1aeec02b669f9a77e7e36cf316d910fac5b870b6071aeda5dfb9d11bb5fcc572",
-				"dweb:/ipfs/QmcX7Hm5oEM3iYdaUMMSMLGsBuPt5Z3dvVgZKyWwxKbyTK"
+				"bzz-raw://fd5d4356990e1d66259dd655a3ea81e57cf6d22d78fd6eb3ed25077c73832bc5",
+				"dweb:/ipfs/QmQdZXsJ1FZ8EYrBmDpMxrSC9m5GQzeQMNWzfUVvYGxnnq"
 			]
 		}
 	},

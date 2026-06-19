@@ -64,3 +64,9 @@ contract CallDemo {
         require(ok, "call failed");
     }
 }
+
+
+//when we use fallback method ,and someone send ether in contract via transfer method or send method in that cas the minimum we have to pay is 2300eth.
+
+//fallback function must be declared as external
+
