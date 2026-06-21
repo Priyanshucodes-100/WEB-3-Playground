@@ -449,5 +449,21 @@
         "file": "solidity practice/Try_&_catch.sol"
       }
     }
+  },
+  "solidity practice/While.sol": {
+    "__sources__": {
+      "solidity practice/While.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract While{\r\n\r\n    uint256[] data;\r\n    uint8 k =0;\r\n\r\n    function loop()public returns (uint256 [] memory){\r\n        while (k<5) \r\n    {\r\n        k++;\r\n        data.push(k);\r\n    }\r\n    return data;\r\n}\r\n}",
+        "file": "solidity practice/While.sol"
+      }
+    }
+  },
+  "solidity practice/while.sol": {
+    "__sources__": {
+      "solidity practice/while.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract While{\r\n\r\n    uint256[] data;\r\n    uint8 k =0;\r\n\r\n    function loop()public returns (uint256 [] memory){\r\n        while (k<5) \r\n    {\r\n        k++;\r\n        data.push(k);\r\n    }\r\n    return data;\r\n}\r\n}\r\n//Loop takes more gas fee . so we should avoid using loops in our smart contract\r\n",
+        "file": "solidity practice/while.sol"
+      }
+    }
   }
 }

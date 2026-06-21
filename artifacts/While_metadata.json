@@ -32,7 +32,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"While.sol": "While"
+			"solidity practice/while.sol": "While"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -46,12 +46,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"While.sol": {
-			"keccak256": "0xfb9a29bd857000e33e28b70d35b499c7f21d6d50cae844aab0b931141b467bd1",
+		"solidity practice/while.sol": {
+			"keccak256": "0x62d9edff0c59bc59e020d2ad9287401ed8cfba758c33da36e761553d4424f8cc",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://0b3d5a10ad72a1536cc51b3af2b367b647d0f53e64edb44287afc8fc9c01629c",
-				"dweb:/ipfs/QmevADk9fPjo9e3PeUHUdcLDHnGUxmhf24kGMRCUobQZkm"
+				"bzz-raw://68b6a75e6586e0215f7ee4d0a958870f02ecc18a79f4d6cb869ee4df21590aba",
+				"dweb:/ipfs/QmbKF8wRiTR1sHd8KVfTRo8bnfByxPHVxLaxNMm8LaunrZ"
 			]
 		}
 	},
