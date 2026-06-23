@@ -327,14 +327,6 @@
       }
     }
   },
-  "solidity practice/Shoadowing_inheritance.sol": {
-    "__sources__": {
-      "solidity practice/Shoadowing_inheritance.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\ncontract A{\r\n    string public name = \"contract A\";\r\n\r\n    function getname() public view returns (string memory){\r\n        return name;\r\n    }\r\n}\r\n//shadowing is disallowed in solidity 0.6\r\n//this will not compile\r\n//contract B is A{\r\n    //string public name = \"contract B\";\r\n    //}\r\n\r\n    contract C is A{\r\n        //This is the correct way to override inherited state variables.\r\n        constructor(){\r\n            name = \"contract C\";\r\n            }\r\n    }",
-        "file": "solidity practice/Shoadowing_inheritance.sol"
-      }
-    }
-  },
   "solidity practice/Super.sol": {
     "__sources__": {
       "solidity practice/Super.sol": {
@@ -479,6 +471,14 @@
       "solidity practice/Delegatecall.sol": {
         "content": "// delegatecall = use someone else’s code, but keep your own storage — the foundation of upgradeable smart contracts.\r\n// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Logic {\r\n\r\n    uint256 public value;\r\n\r\n    function updateValue(uint256 _value) external {\r\n        value = _value; // delegatecall → writes to Proxy's storage\r\n    }\r\n\r\n    function increaseValue(uint256 _amount) external {\r\n        value += _amount;\r\n    }\r\n}\r\n\r\ncontract Proxy {\r\n\r\n    uint256 public value;\r\n    address public implementation;\r\n\r\n    constructor(address _implementation) {\r\n        implementation = _implementation;\r\n    }\r\n\r\n    function delegateUpdate(uint256 newValue) external {\r\n        (bool success, ) = implementation.delegatecall(\r\n            abi.encodeWithSelector(Logic.updateValue.selector, newValue)\r\n        );\r\n        require(success, \"Delegatecall failed\");\r\n    }\r\n\r\n    function delegateIncrease(uint256 amount) external {\r\n        (bool success, ) = implementation.delegatecall(\r\n            abi.encodeWithSelector(Logic.increaseValue.selector, amount)\r\n        );\r\n        require(success, \"Delegatecall failed\");\r\n    }\r\n\r\n    // Compare: normal call changes Logic, not Proxy\r\n    function normalUpdate(uint256 newValue) external {\r\n        Logic(implementation).updateValue(newValue);\r\n    }\r\n\r\n    // Returns the address of the implementation contract\r\n    function getImplementation() external view returns (address) {\r\n        return implementation;\r\n    }\r\n}",
         "file": "solidity practice/Delegatecall.sol"
+      }
+    }
+  },
+  "solidity practice/Shoadowing_inheritance.sol": {
+    "__sources__": {
+      "solidity practice/Shoadowing_inheritance.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Parent {\r\n\r\n    string public contractName = \"Contract A\";\r\n\r\n    function getContractName() public view returns (string memory) {\r\n        return contractName;\r\n    }\r\n\r\n    function displayName() public view returns (string memory) {\r\n        return getContractName();\r\n    }\r\n}\r\n\r\n//shadowing is disallowed in solidity 0.6\r\n//this will not compile\r\n//contract B is Parent{\r\n    //string public contractName = \"Contract B\";\r\n    //}\r\n\r\ncontract Child is Parent {\r\n\r\n    //This is the correct way to override inherited state variables.\r\n    constructor() {\r\n        contractName = \"Contract C\";\r\n    }\r\n}",
+        "file": "solidity practice/Shoadowing_inheritance.sol"
       }
     }
   }

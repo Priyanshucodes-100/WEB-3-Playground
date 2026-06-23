@@ -7,72 +7,12 @@
 		"abi": [
 			{
 				"inputs": [],
-				"name": "callInheritedInternal",
-				"outputs": [
-					{
-						"internalType": "string",
-						"name": "",
-						"type": "string"
-					}
-				],
-				"stateMutability": "pure",
-				"type": "function"
+				"stateMutability": "nonpayable",
+				"type": "constructor"
 			},
 			{
 				"inputs": [],
-				"name": "callInternalFunction",
-				"outputs": [
-					{
-						"internalType": "string",
-						"name": "",
-						"type": "string"
-					}
-				],
-				"stateMutability": "pure",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "callPrivateFunction",
-				"outputs": [
-					{
-						"internalType": "string",
-						"name": "",
-						"type": "string"
-					}
-				],
-				"stateMutability": "pure",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "externalFunction",
-				"outputs": [
-					{
-						"internalType": "string",
-						"name": "",
-						"type": "string"
-					}
-				],
-				"stateMutability": "pure",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "publicFunction",
-				"outputs": [
-					{
-						"internalType": "string",
-						"name": "",
-						"type": "string"
-					}
-				],
-				"stateMutability": "pure",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "publicMessage",
+				"name": "contractName",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -85,7 +25,7 @@
 			},
 			{
 				"inputs": [],
-				"name": "usePublicFunction",
+				"name": "displayName",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -93,7 +33,20 @@
 						"type": "string"
 					}
 				],
-				"stateMutability": "pure",
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getContractName",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
 				"type": "function"
 			}
 		],
@@ -110,7 +63,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/Visibility.sol": "Child"
+			"solidity practice/Shoadowing_inheritance.sol": "Child"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -124,12 +77,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/Visibility.sol": {
-			"keccak256": "0x46ddad0faf7b7d08a7cb04cce0056184a009e741950de6bb6f71f733c39d947a",
+		"solidity practice/Shoadowing_inheritance.sol": {
+			"keccak256": "0x41102e1ad1be313720a725dfdb8ed9c0db15e24c4838e4ead6217a255ea5378e",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://e7754936f7ab6afba66cf31ac72b431a38dbaf2e8ffd0214ac61ac07a3d29e79",
-				"dweb:/ipfs/QmY9i6R1WZFeyewAnrjkt8Azv7Vc48XECzMj95EWd2z5t3"
+				"bzz-raw://13fe437d47ce841443d02a73de6833aa5c7bb0f9c093a0caca18929a09cbf763",
+				"dweb:/ipfs/QmbavifhgTvY9aHUEVLH6VuTwzcVzQur6HYR5pgfeEDkGG"
 			]
 		}
 	},

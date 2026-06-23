@@ -1,21 +1,29 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.3;
-contract A{
-    string public name = "contract A";
+pragma solidity ^0.8.30;
 
-    function getname() public view returns (string memory){
-        return name;
+contract Parent {
+
+    string public contractName = "Contract A";
+
+    function getContractName() public view returns (string memory) {
+        return contractName;
+    }
+
+    function displayName() public view returns (string memory) {
+        return getContractName();
     }
 }
+
 //shadowing is disallowed in solidity 0.6
 //this will not compile
-//contract B is A{
-    //string public name = "contract B";
+//contract B is Parent{
+    //string public contractName = "Contract B";
     //}
 
-    contract C is A{
-        //This is the correct way to override inherited state variables.
-        constructor(){
-            name = "contract C";
-            }
+contract Child is Parent {
+
+    //This is the correct way to override inherited state variables.
+    constructor() {
+        contractName = "Contract C";
     }
+}
