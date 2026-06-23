@@ -16,7 +16,7 @@ contract Counter {
     uint public count;
 
     function increment() external {
-        count += 1;
+        count++;
     }
 }
 
@@ -27,12 +27,15 @@ interface ICounter {
 }
 
 contract MyContract {
-    function incrementCounter(address _counter) external {
-        ICounter(_counter).increment();
+
+    // Increase the counter
+    function increaseCount(address counterAddress) external {
+        ICounter(counterAddress).increment();
     }
 
-    function getCount(address _counter) external view returns (uint) {
-        return ICounter(_counter).count();
+    // Read the current counter value
+    function fetchCount(address counterAddress) external view returns (uint) {
+        return ICounter(counterAddress).count();
     }
 }
 
@@ -57,6 +60,7 @@ interface IUniswapV2Pair {
 }
 
 contract UniswapExample {
+
     // Uniswap V2 Factory (Ethereum Mainnet)
     address private constant factory =
         0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f;
@@ -67,20 +71,27 @@ contract UniswapExample {
 
     // WETH Token
     address private constant weth =
-       0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984;
-       
-    function getTokenReserves() external view returns (uint, uint) {
+        0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2;
+
+    function getTokenReserves() external view returns (uint reserveA, uint reserveB) {
+
         // Get the pair contract address
-        address pair = IUniswapV2Factory(factory).getPair(dai, weth);
+        address pairAddress = IUniswapV2Factory(factory).getPair(dai, weth);
 
         // Get reserves from the pair contract
         (
             uint112 reserve0,
             uint112 reserve1,
 
-        ) = IUniswapV2Pair(pair).getReserves();
+        ) = IUniswapV2Pair(pairAddress).getReserves();
 
         return (reserve0, reserve1);
     }
+
+    // Returns the pair contract address
+    function getPairAddress() external view returns (address) {
+        return IUniswapV2Factory(factory).getPair(dai, weth);
+    }
 }
+
 //An interface in Solidity is a blueprint that declares the external functions of another contract, allowing different smart contracts to communicate without knowing each other's internal implementation.
