@@ -215,14 +215,6 @@
       }
     }
   },
-  "solidity practice/array.sol": {
-    "__sources__": {
-      "solidity practice/array.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Array{\r\n    // Several ways to initialize an array\r\n\r\n    uint[] public arr;\r\n    uint[] public arr2 =[1,2,3];\r\n    //fixed sized array, all elements initialize to 0\r\n    uint[10] public myFixedsizearr;\r\n\r\n    function get(uint i) public view returns (uint){\r\n        return arr[i];\r\n\r\n    }\r\n\r\n    //solidity can return the entire array.\r\n    //but this function should be avoided for\r\n    //array that can grow indefinitely in length.\r\n\r\n    function getArr() public view returns (uint[] memory){\r\n        return arr;\r\n    }\r\n\r\n    function push(uint i)public {\r\n        //append to array\r\n        //this will increase the array length by 1.\r\n        arr.push(i);\r\n\r\n    }\r\n\r\n    function pop()public{\r\n        //remove last element from array\r\n        //this will decrease the array length by 1\r\n        arr.pop();\r\n    }\r\n\r\n    function getlength() public view returns (uint){\r\n        return arr.length;\r\n    }\r\n\r\n    function remove(uint index)public{\r\n        //delete does not change the array length.\r\n        //it resets the value at indexto its default value.\r\n        delete arr[index];\r\n    }\r\n\r\n    function examples() pure external {\r\n        //create array in memory, only fixed size can be created\r\n        uint[] memory a = new uint[](5);\r\n    }\r\n\r\n    }\r\n",
-        "file": "solidity practice/array.sol"
-      }
-    }
-  },
   "solidity practice/view.sol": {
     "__sources__": {
       "solidity practice/view.sol": {
@@ -386,14 +378,6 @@
       }
     }
   },
-  "solidity practice/Sendether.sol": {
-    "__sources__": {
-      "solidity practice/Sendether.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract SendEther {\r\n    function sendTo(address payable to) public payable {\r\n        require(msg.value > 0, \"Send some ETH\");\r\n        require(to != address(0), \"Invalid address\");\r\n\r\n        (bool ok, ) = to.call{value: msg.value}(\"\");\r\n        require(ok, \"Transfer failed\");\r\n    }\r\n\r\n    function getBalance() public view returns (uint256) {\r\n        return address(this).balance;\r\n    }\r\n\r\n    receive() external payable {}\r\n}",
-        "file": "solidity practice/Sendether.sol"
-      }
-    }
-  },
   "solidity practice/callfunc.sol": {
     "__sources__": {
       "solidity practice/callfunc.sol": {
@@ -442,14 +426,6 @@
       }
     }
   },
-  "solidity practice/Try_&_catch.sol": {
-    "__sources__": {
-      "solidity practice/Try_&_catch.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\n/*//////////////////////////////////////////////////////////////\r\n                    CONCEPT: try / catch IN SOLIDITY\r\n//////////////////////////////////////////////////////////////\r\n  try/catch lets a contract call EXTERNAL code and gracefully handle\r\n  failures instead of the whole transaction reverting.\r\n\r\n  KEY RULES\r\n  - It ONLY works on:\r\n      1. external function calls (calls to another contract), and\r\n      2. contract creation (`new SomeContract()`).\r\n    You CANNOT wrap ordinary internal logic (like `require` in the\r\n    same contract or a plain math op) in try/catch.\r\n  - The `try` runs the external call. If it succeeds, the `try`\r\n    block body runs. If it reverts, execution jumps to a `catch`.\r\n  - Without try/catch, a failed external call would bubble up and\r\n    revert your entire transaction.\r\n\r\n  THE catch VARIANTS (you can have one or several)\r\n  - catch Error(string memory reason)  -> catches revert(\"msg\") and\r\n                                           failed require(cond,\"msg\").\r\n  - catch Panic(uint errorCode)        -> catches Panic errors like\r\n                                           divide-by-zero, array\r\n                                           out-of-bounds, overflow,\r\n                                           assert(false), etc.\r\n  - catch (bytes memory lowLevelData)  -> catches everything else\r\n                                           (custom errors, no reason\r\n                                           string, low-level reverts).\r\n  - catch { ... }                      -> generic catch-all.\r\n*///////////////////////////////////////////////////////////////\r\n\r\n\r\n// An external contract we will call. try/catch needs an EXTERNAL target.\r\ncontract MathTarget {\r\n    // Reverts with a reason string when b == 0.\r\n    function divide(uint a, uint b) external pure returns (uint) {\r\n        require(b != 0, \"Cannot divide by zero\"); // -> caught by catch Error(...)\r\n        return a / b;\r\n    }\r\n\r\n    // Will trigger a Panic (division by zero) at the EVM level.\r\n    function forcePanic(uint a, uint b) external pure returns (uint) {\r\n        return a / b; // if b == 0 -> caught by catch Panic(...)\r\n    }\r\n}\r\n\r\n\r\ncontract Caller {\r\n    // Events let us observe which branch executed (handy for testing).\r\n    event Success(uint result);\r\n    event ErrorCaught(string reason);\r\n    event PanicCaught(uint code);\r\n    event UnknownError(bytes data);\r\n\r\n    MathTarget public target;\r\n\r\n    constructor() {\r\n        // `new` (contract creation) can ALSO be wrapped in try/catch,\r\n        // but here we just deploy the helper normally.\r\n        target = new MathTarget();\r\n    }\r\n\r\n    // Demonstrates catching a require/revert reason string.\r\n    function safeDivide(uint a, uint b) external {\r\n        // try <external call> returns (<vars>) { success block } catch ...\r\n        try target.divide(a, b) returns (uint result) {\r\n            // Runs ONLY if the external call succeeded.\r\n            emit Success(result);\r\n        } catch Error(string memory reason) {\r\n            // Runs if the call did require(false,\"...\") or revert(\"...\").\r\n            emit ErrorCaught(reason); // e.g. \"Cannot divide by zero\"\r\n        } catch (bytes memory lowLevelData) {\r\n            // Fallback: any other failure with no matching reason string.\r\n            emit UnknownError(lowLevelData);\r\n        }\r\n    }\r\n\r\n    // Demonstrates catching a Panic (e.g. EVM divide-by-zero).\r\n    function safePanic(uint a, uint b) external {\r\n        try target.forcePanic(a, b) returns (uint result) {\r\n            emit Success(result);\r\n        } catch Panic(uint errorCode) {\r\n            // errorCode 0x12 = division or modulo by zero, for example.\r\n            emit PanicCaught(errorCode);\r\n        } catch (bytes memory lowLevelData) {\r\n            emit UnknownError(lowLevelData);\r\n        }\r\n    }\r\n}",
-        "file": "solidity practice/Try_&_catch.sol"
-      }
-    }
-  },
   "solidity practice/While.sol": {
     "__sources__": {
       "solidity practice/While.sol": {
@@ -463,6 +439,38 @@
       "solidity practice/while.sol": {
         "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract While{\r\n\r\n    uint256[] data;\r\n    uint8 k =0;\r\n\r\n    function loop()public returns (uint256 [] memory){\r\n        while (k<5) \r\n    {\r\n        k++;\r\n        data.push(k);\r\n    }\r\n    return data;\r\n}\r\n}\r\n//Loop takes more gas fee . so we should avoid using loops in our smart contract\r\n",
         "file": "solidity practice/while.sol"
+      }
+    }
+  },
+  "solidity practice/Library.sol": {
+    "__sources__": {
+      "solidity practice/Library.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.30;\r\n\r\n/*\r\n ============================================================\r\n   CONCEPT: A simple on-chain Library.\r\n   - Stores books on the blockchain (no central database).\r\n   - Anyone can add, borrow, and return books.\r\n   - Records are transparent and permanent.\r\n\r\n   Solidity basics used:\r\n   - struct  : groups a book's data together.\r\n   - mapping : stores books by their id (like a dictionary).\r\n   - require : stops the action if a rule is broken.\r\n ============================================================\r\n*/\r\n\r\ncontract Library {\r\n    // A single book.\r\n    struct Book {\r\n        string title;\r\n        bool isAvailable;\r\n    }\r\n\r\n    // How many books exist.\r\n    uint256 public bookCount;\r\n\r\n    // book id => Book\r\n    mapping(uint256 => Book) public books;\r\n\r\n    // Add a new book to the library.\r\n    function addBook(string memory _title) public {\r\n        bookCount++;\r\n        books[bookCount] = Book(_title, true);\r\n    }\r\n\r\n    // Borrow a book (must be available).\r\n    function borrowBook(uint256 _id) public {\r\n        require(books[_id].isAvailable, \"Book not available\");\r\n        books[_id].isAvailable = false;\r\n    }\r\n\r\n    // Return a borrowed book.\r\n    function returnBook(uint256 _id) public {\r\n        require(!books[_id].isAvailable, \"Book was not borrowed\");\r\n        books[_id].isAvailable = true;\r\n    }\r\n}",
+        "file": "solidity practice/Library.sol"
+      }
+    }
+  },
+  "solidity practice/array.sol": {
+    "__sources__": {
+      "solidity practice/array.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Array{\r\n    // Several ways to initialize an array\r\n\r\n    uint[] public arr;\r\n    uint[] public arr2 =[1,2,3];\r\n    //fixed sized array, all elements initialize to 0\r\n    uint[10] public myFixedsizearr;\r\n\r\n    function get(uint i) public view returns (uint){\r\n        return arr[i];\r\n\r\n    }\r\n\r\n    //solidity can return the entire array.\r\n    //but this function should be avoided for\r\n    //array that can grow indefinitely in length.\r\n\r\n    function getArr() public view returns (uint[] memory){\r\n        return arr;\r\n    }\r\n\r\n    function push(uint i)public {\r\n        //append to array\r\n        //this will increase the array length by 1.\r\n        arr.push(i);\r\n\r\n    }\r\n\r\n    function pop()public{\r\n        //remove last element from array\r\n        //this will decrease the array length by 1\r\n        arr.pop();\r\n    }\r\n\r\n    function getlength() public view returns (uint){\r\n        return arr.length;\r\n    }\r\n\r\n    function remove(uint index)public{\r\n        //delete does not change the array length.\r\n        //it resets the value at indexto its default value.\r\n        delete arr[index];\r\n    }\r\n\r\n    function examples() pure external {\r\n        //create array in memory, only fixed size can be created\r\n        uint[] memory a = new uint[](5);\r\n    }\r\n\r\n    }\r\n",
+        "file": "solidity practice/array.sol"
+      }
+    }
+  },
+  "solidity practice/Try_&_catch.sol": {
+    "__sources__": {
+      "solidity practice/Try_&_catch.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\n/*//////////////////////////////////////////////////////////////\r\n                    CONCEPT: try / catch IN SOLIDITY\r\n//////////////////////////////////////////////////////////////\r\n  try/catch lets a contract call EXTERNAL code and gracefully handle\r\n  failures instead of the whole transaction reverting.\r\n\r\n  KEY RULES\r\n  - It ONLY works on:\r\n      1. external function calls (calls to another contract), and\r\n      2. contract creation (`new SomeContract()`).\r\n    You CANNOT wrap ordinary internal logic (like `require` in the\r\n    same contract or a plain math op) in try/catch.\r\n  - The `try` runs the external call. If it succeeds, the `try`\r\n    block body runs. If it reverts, execution jumps to a `catch`.\r\n  - Without try/catch, a failed external call would bubble up and\r\n    revert your entire transaction.\r\n\r\n  THE catch VARIANTS (you can have one or several)\r\n  - catch Error(string memory reason)  -> catches revert(\"msg\") and\r\n                                           failed require(cond,\"msg\").\r\n  - catch Panic(uint errorCode)        -> catches Panic errors like\r\n                                           divide-by-zero, array\r\n                                           out-of-bounds, overflow,\r\n                                           assert(false), etc.\r\n  - catch (bytes memory lowLevelData)  -> catches everything else\r\n                                           (custom errors, no reason\r\n                                           string, low-level reverts).\r\n  - catch { ... }                      -> generic catch-all.\r\n*///////////////////////////////////////////////////////////////\r\n\r\n\r\n// An external contract we will call. try/catch needs an EXTERNAL target.\r\ncontract MathTarget {\r\n    // Reverts with a reason string when b == 0.\r\n    function divide(uint a, uint b) external pure returns (uint) {\r\n        require(b != 0, \"Cannot divide by zero\"); // -> caught by catch Error(...)\r\n        return a / b;\r\n    }\r\n\r\n    // Will trigger a Panic (division by zero) at the EVM level.\r\n    function forcePanic(uint a, uint b) external pure returns (uint) {\r\n        return a / b; // if b == 0 -> caught by catch Panic(...)\r\n    }\r\n}\r\n\r\n\r\ncontract Caller {\r\n    // Events let us observe which branch executed (handy for testing).\r\n    event Success(uint result);\r\n    event ErrorCaught(string reason);\r\n    event PanicCaught(uint code);\r\n    event UnknownError(bytes data);\r\n\r\n    MathTarget public target;\r\n\r\n    constructor() {\r\n        // `new` (contract creation) can ALSO be wrapped in try/catch,\r\n        // but here we just deploy the helper normally.\r\n        target = new MathTarget();\r\n    }\r\n\r\n    // Demonstrates catching a require/revert reason string.\r\n    function safeDivide(uint a, uint b) external {\r\n        // try <external call> returns (<vars>) { success block } catch ...\r\n        try target.divide(a, b) returns (uint result) {\r\n            // Runs ONLY if the external call succeeded.\r\n            emit Success(result);\r\n        } catch Error(string memory reason) {\r\n            // Runs if the call did require(false,\"...\") or revert(\"...\").\r\n            emit ErrorCaught(reason); // e.g. \"Cannot divide by zero\"\r\n        } catch (bytes memory lowLevelData) {\r\n            // Fallback: any other failure with no matching reason string.\r\n            emit UnknownError(lowLevelData);\r\n        }\r\n    }\r\n\r\n    // Demonstrates catching a Panic (e.g. EVM divide-by-zero).\r\n    function safePanic(uint a, uint b) external {\r\n        try target.forcePanic(a, b) returns (uint result) {\r\n            emit Success(result);\r\n        } catch Panic(uint errorCode) {\r\n            // errorCode 0x12 = division or modulo by zero, for example.\r\n            emit PanicCaught(errorCode);\r\n        } catch (bytes memory lowLevelData) {\r\n            emit UnknownError(lowLevelData);\r\n        }\r\n    }\r\n}",
+        "file": "solidity practice/Try_&_catch.sol"
+      }
+    }
+  },
+  "solidity practice/Sendether.sol": {
+    "__sources__": {
+      "solidity practice/Sendether.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract SendEther {\r\n\r\n    event EtherSent(address indexed sender, address indexed receiver, uint256 amount);\r\n\r\n    // Send ETH to another address\r\n    function sendEther(address payable _receiver) public payable {\r\n        require(msg.value > 0, \"Ether amount must be greater than zero\");\r\n        require(_receiver != address(0), \"Invalid receiver\");\r\n\r\n        (bool success, ) = _receiver.call{value: msg.value}(\"\");\r\n        require(success, \"ETH transfer failed\");\r\n\r\n        emit EtherSent(msg.sender, _receiver, msg.value);\r\n    }\r\n\r\n    // Check contract balance\r\n    function contractBalance() public view returns (uint256) {\r\n        return address(this).balance;\r\n    }\r\n\r\n    // Check balance of any address\r\n    function balanceOf(address account) public view returns (uint256) {\r\n        return account.balance;\r\n    }\r\n\r\n    // Receive ETH directly\r\n    receive() external payable {}\r\n\r\n    // Fallback function\r\n    fallback() external payable {}\r\n}",
+        "file": "solidity practice/Sendether.sol"
       }
     }
   }
