@@ -7,7 +7,7 @@
 		"abi": [
 			{
 				"inputs": [],
-				"name": "externalfunc",
+				"name": "callInternalFunction",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -20,7 +20,7 @@
 			},
 			{
 				"inputs": [],
-				"name": "publicfunc",
+				"name": "callPrivateFunction",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -33,7 +33,33 @@
 			},
 			{
 				"inputs": [],
-				"name": "publicvar",
+				"name": "externalFunction",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "publicFunction",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "publicMessage",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -46,20 +72,7 @@
 			},
 			{
 				"inputs": [],
-				"name": "testinternalfunc",
-				"outputs": [
-					{
-						"internalType": "string",
-						"name": "",
-						"type": "string"
-					}
-				],
-				"stateMutability": "pure",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "testprivatefunc",
+				"name": "usePublicFunction",
 				"outputs": [
 					{
 						"internalType": "string",
@@ -99,11 +112,11 @@
 	},
 	"sources": {
 		"solidity practice/Visibility.sol": {
-			"keccak256": "0xe1aafbe4df9e86664f0258a34817b566ad4679fb887b14ca61a1f923e540ce1a",
+			"keccak256": "0x46ddad0faf7b7d08a7cb04cce0056184a009e741950de6bb6f71f733c39d947a",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://fa9fe2f884de2c70ef84663396ee31c0b011421a2a30b1e161c76ebacb4d8d3e",
-				"dweb:/ipfs/QmVTn87tDjYDtRb2AJ1HGHDiADS7xapGSw95NvUYnzjwTE"
+				"bzz-raw://e7754936f7ab6afba66cf31ac72b431a38dbaf2e8ffd0214ac61ac07a3d29e79",
+				"dweb:/ipfs/QmY9i6R1WZFeyewAnrjkt8Azv7Vc48XECzMj95EWd2z5t3"
 			]
 		}
 	},
