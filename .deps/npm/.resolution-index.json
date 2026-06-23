@@ -466,6 +466,14 @@
       }
     }
   },
+  "solidity practice/Shoadowing_inheritance.sol": {
+    "__sources__": {
+      "solidity practice/Shoadowing_inheritance.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Parent {\r\n\r\n    string public contractName = \"Contract A\";\r\n\r\n    function getContractName() public view returns (string memory) {\r\n        return contractName;\r\n    }\r\n\r\n    function displayName() public view returns (string memory) {\r\n        return getContractName();\r\n    }\r\n}\r\n\r\n//shadowing is disallowed in solidity 0.6\r\n//this will not compile\r\n//contract B is Parent{\r\n    //string public contractName = \"Contract B\";\r\n    //}\r\n\r\ncontract Child is Parent {\r\n\r\n    //This is the correct way to override inherited state variables.\r\n    constructor() {\r\n        contractName = \"Contract C\";\r\n    }\r\n}",
+        "file": "solidity practice/Shoadowing_inheritance.sol"
+      }
+    }
+  },
   "solidity practice/Delegatecall.sol": {
     "__sources__": {
       "solidity practice/Delegatecall.sol": {
@@ -474,11 +482,11 @@
       }
     }
   },
-  "solidity practice/Shoadowing_inheritance.sol": {
+  "solidity practice/Shadowing_inheritance.sol": {
     "__sources__": {
-      "solidity practice/Shoadowing_inheritance.sol": {
+      "solidity practice/Shadowing_inheritance.sol": {
         "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Parent {\r\n\r\n    string public contractName = \"Contract A\";\r\n\r\n    function getContractName() public view returns (string memory) {\r\n        return contractName;\r\n    }\r\n\r\n    function displayName() public view returns (string memory) {\r\n        return getContractName();\r\n    }\r\n}\r\n\r\n//shadowing is disallowed in solidity 0.6\r\n//this will not compile\r\n//contract B is Parent{\r\n    //string public contractName = \"Contract B\";\r\n    //}\r\n\r\ncontract Child is Parent {\r\n\r\n    //This is the correct way to override inherited state variables.\r\n    constructor() {\r\n        contractName = \"Contract C\";\r\n    }\r\n}",
-        "file": "solidity practice/Shoadowing_inheritance.sol"
+        "file": "solidity practice/Shadowing_inheritance.sol"
       }
     }
   }

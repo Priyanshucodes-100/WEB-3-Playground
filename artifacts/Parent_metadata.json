@@ -58,7 +58,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"solidity practice/Shoadowing_inheritance.sol": "Parent"
+			"solidity practice/Shadowing_inheritance.sol": "Parent"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -72,7 +72,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"solidity practice/Shoadowing_inheritance.sol": {
+		"solidity practice/Shadowing_inheritance.sol": {
 			"keccak256": "0x41102e1ad1be313720a725dfdb8ed9c0db15e24c4838e4ead6217a255ea5378e",
 			"license": "MIT",
 			"urls": [
