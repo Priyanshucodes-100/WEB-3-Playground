@@ -9,11 +9,11 @@
 				"inputs": [
 					{
 						"internalType": "uint256",
-						"name": "_add",
+						"name": "_amount",
 						"type": "uint256"
 					}
 				],
-				"name": "addValue",
+				"name": "increaseValue",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
@@ -26,7 +26,7 @@
 						"type": "uint256"
 					}
 				],
-				"name": "setValue",
+				"name": "updateValue",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
@@ -73,11 +73,11 @@
 	},
 	"sources": {
 		"solidity practice/Delegatecall.sol": {
-			"keccak256": "0x9ca3bfd7a270d89313096fd9308db6403669948e89a2eb684246dc373c862e03",
+			"keccak256": "0xb5fa87f63daa6331c32b117ac6db78f54374d062ebff516d51e18da2309d4aaa",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://36704fb1a937ec0be20795067c38a39d41d8adae874e3427c9533f5cd481eaf2",
-				"dweb:/ipfs/QmaueTaWeNP72HfDBZjimahSYUF1kZnFJxyMxz5gBy91Pv"
+				"bzz-raw://ec3b6b5339d8835e4888edf0c87a95e922e1183a019c0968225ebaafef430fb8",
+				"dweb:/ipfs/QmVey5gcYQ9PC4ejNhURxdfaaiJjzJ9SkqXCpBfbpfbUiF"
 			]
 		}
 	},

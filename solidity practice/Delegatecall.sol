@@ -3,41 +3,48 @@
 pragma solidity ^0.8.30;
 
 contract Logic {
+
     uint256 public value;
 
-    function setValue(uint256 _value) external {
+    function updateValue(uint256 _value) external {
         value = _value; // delegatecall → writes to Proxy's storage
     }
 
-    function addValue(uint256 _add) external {
-        value += _add;
+    function increaseValue(uint256 _amount) external {
+        value += _amount;
     }
 }
 
 contract Proxy {
+
     uint256 public value;
-    address public logicContract;
+    address public implementation;
 
-    constructor(address _logic) {
-        logicContract = _logic;
+    constructor(address _implementation) {
+        implementation = _implementation;
     }
 
-    function delegateSet(uint256 num) external {
-        (bool ok, ) = logicContract.delegatecall(
-            abi.encodeWithSignature("setValue(uint256)", num)
+    function delegateUpdate(uint256 newValue) external {
+        (bool success, ) = implementation.delegatecall(
+            abi.encodeWithSelector(Logic.updateValue.selector, newValue)
         );
-        require(ok, "delegatecall failed");
+        require(success, "Delegatecall failed");
     }
 
-    function delegateAdd(uint256 num) external {
-        (bool ok, ) = logicContract.delegatecall(
-            abi.encodeWithSignature("addValue(uint256)", num)
+    function delegateIncrease(uint256 amount) external {
+        (bool success, ) = implementation.delegatecall(
+            abi.encodeWithSelector(Logic.increaseValue.selector, amount)
         );
-        require(ok, "delegatecall failed");
+        require(success, "Delegatecall failed");
     }
 
     // Compare: normal call changes Logic, not Proxy
-    function normalCallSet(uint256 num) external {
-        Logic(logicContract).setValue(num);
+    function normalUpdate(uint256 newValue) external {
+        Logic(implementation).updateValue(newValue);
+    }
+
+    // Returns the address of the implementation contract
+    function getImplementation() external view returns (address) {
+        return implementation;
     }
 }

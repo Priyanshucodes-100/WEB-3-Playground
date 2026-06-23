@@ -227,7 +227,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"datatypes.sol": "Primitives"
+			"solidity practice/datatypes.sol": "Primitives"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -241,7 +241,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"datatypes.sol": {
+		"solidity practice/datatypes.sol": {
 			"keccak256": "0x59dfc9ff70daf07392e4bee32a61f8e0007ab4c3ee2ed29e247ee1b0df3eaa2f",
 			"license": "MIT",
 			"urls": [
