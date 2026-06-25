@@ -497,5 +497,13 @@
         "file": "solidity practice/ABI encoded.sol"
       }
     }
+  },
+  "solidity practice/ABI decode.sol": {
+    "__sources__": {
+      "solidity practice/ABI decode.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\ncontract Abidecode{\r\n    struct Mystruct{\r\n        string name;\r\n        uint[] nums;\r\n    }\r\n\r\n    function encode(\r\n    uint x,\r\n    address addr,\r\n    uint[] calldata arr,\r\n    Mystruct calldata myStruct\r\n    ) external pure returns (bytes memory){\r\n        return abi.encode(x, addr, arr, myStruct);\r\n    }\r\n\r\n    function decode(bytes calldata data)\r\n        external\r\n        pure \r\n        returns (\r\n            uint x,\r\n            address addr,\r\n            uint[]memory arr,\r\n            Mystruct memory myStruct\r\n        )\r\n\r\n        {\r\n            (x, addr, arr, myStruct) = abi.decode(data, (uint, address, uint[], Mystruct));\r\n        }\r\n}",
+        "file": "solidity practice/ABI decode.sol"
+      }
+    }
   }
 }
