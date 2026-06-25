@@ -505,5 +505,13 @@
         "file": "solidity practice/ABI decode.sol"
       }
     }
+  },
+  "solidity practice/Keccak256.sol": {
+    "__sources__": {
+      "solidity practice/Keccak256.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Hashfunction{\r\n    function hash(\r\n        string memory _text,\r\n        uint _num,\r\n        address _addr\r\n    ) public pure returns(bytes32){\r\n        return keccak256(abi.encodePacked(_text, _num, _addr));\r\n    }\r\n\r\n    //hash collision can occur when you pass more than one dynamic data type\r\n    //to abi.encodePacked. In such case you should use abi.encode instead.\r\n\r\n    function collision(string memory _text, string memory _anothertext)\r\n        public \r\n        pure\r\n        returns (bytes32)\r\n    {\r\n        //encodepacked(AAA, BBB) -> AAABBB\r\n        //encodepacked(AA,ABBB) -> AAABBB\r\n\r\n        return keccak256(abi.encodePacked(_text, _anothertext));\r\n    }\r\n\r\n}\r\n\r\ncontract Guessthemagicword{\r\n    bytes32 public answer =0x60298f78cc0b47170ba79c10aa3851d7648bd96f2f8e46a19dbc777c36fb0c00;\r\n\r\n    //Magic word is \"Solidity\"\r\n    function guess(string memory _word)public view returns (bool) {\r\n        return keccak256(abi.encodePacked(_word)) == answer;\r\n    }\r\n}",
+        "file": "solidity practice/Keccak256.sol"
+      }
+    }
   }
 }
