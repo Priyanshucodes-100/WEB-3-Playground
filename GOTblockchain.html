@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A Game-of-Thrones-themed gothic grimoire teaching Blockchain and Web3, built with pure HTML and CSS.">
+  <meta name="author" content="Priya">
+  <title>A Song of Chains &amp; Ledgers &#10013; The Blockchain Grimoire</title>
+
+  <!-- Gothic / blackletter typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;600;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================================================================
+       THEME TOKENS  —  Targaryen black/red + Lannister gold, gothic
+    =================================================================== */
+    :root {
+      --ink-black:    #0a0a0c;
+      --crypt:        #121017;
+      --stone:        #1a161f;
+      --stone-light:  #221c29;
+      --crimson:      #9c1024;
+      --crimson-lit:  #c81e36;
+      --blood:        #6e0a18;
+      --gold:         #c9a44c;
+      --gold-soft:    #e3cb86;
+      --parchment:    #d9cfbe;
+      --ash:          #9a8f82;
+      --border-dark:  #2c2433;
+      --glow:         rgba(200, 30, 54, 0.45);
+      --ice:          #7fb2c4;          /* a touch of the North */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ===================================================================
+       BASE
+    =================================================================== */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.8;
+      color: var(--parchment);
+      background-color: var(--ink-black);
+      background-image:
+        radial-gradient(ellipse at top, rgba(156, 16, 36, 0.10), transparent 60%),
+        radial-gradient(ellipse at bottom, rgba(0, 0, 0, 0.9), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 4px);
+      background-attachment: fixed;
+    }
+
+    ::selection { background: var(--crimson); color: #fff; }
+
+    a { color: var(--gold); text-decoration: none; transition: color .25s, text-shadow .25s; }
+    a:hover { color: var(--gold-soft); text-shadow: 0 0 10px rgba(227, 203, 134, .6); }
+
+    h1, h2, h3, h4 { font-family: 'Cinzel', serif; letter-spacing: 2px; }
+
+    /* ===================================================================
+       BANNER
+    =================================================================== */
+    .banner {
+      text-align: center;
+      padding: 86px 24px 56px;
+      border-bottom: 2px solid var(--border-dark);
+      background:
+        radial-gradient(circle at 50% -20%, rgba(156,16,36,.35), transparent 55%),
+        linear-gradient(180deg, var(--crypt), var(--ink-black));
+    }
+    .banner .crest { font-size: 2.4rem; color: var(--crimson-lit); text-shadow: 0 0 18px var(--glow); }
+    .banner h1 {
+      font-family: 'UnifrakturCook', 'Cinzel', serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      color: var(--parchment);
+      margin: 6px 0 10px;
+      text-shadow: 0 0 24px rgba(156, 16, 36, .55), 0 3px 6px #000;
+    }
+    .banner .subtitle { font-style: italic; font-size: 1.15rem; color: var(--ash); max-width: 680px; margin: 0 auto; }
+    .banner .words {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: .8rem;
+      color: var(--gold);
+      margin-top: 18px;
+    }
+
+    .rule { border: none; height: 1px; width: 60%; max-width: 420px; margin: 22px auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
+    .rule::after { content: "\2766"; position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); color: var(--gold); background: var(--ink-black); padding: 0 14px; font-size: 1.1rem; }
+
+    /* ===================================================================
+       NAVIGATION
+    =================================================================== */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; justify-content: center;
+      padding: 12px 10px;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-dark);
+      box-shadow: 0 6px 20px rgba(0,0,0,.6);
+    }
+    nav a {
+      font-family: 'Cinzel', serif; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--ash); padding: 7px 16px;
+    }
+    nav a + a { border-left: 1px solid var(--border-dark); }
+    nav a:hover { color: var(--gold-soft); }
+
+    /* ===================================================================
+       LAYOUT
+    =================================================================== */
+    .layout { display: flex; flex-wrap: wrap; gap: 30px; max-width: 1180px; margin: 50px auto; padding: 0 24px; }
+    main { flex: 3; min-width: 320px; }
+    aside { flex: 1; min-width: 260px; }
+
+    /* ===================================================================
+       PANELS
+    =================================================================== */
+    .panel {
+      background: linear-gradient(160deg, var(--stone), var(--crypt));
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 34px 36px;
+      margin-bottom: 34px;
+      box-shadow: inset 0 0 40px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.5);
+      position: relative;
+    }
+    .panel::before, .panel::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--gold); opacity: .5; }
+    .panel::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .panel::after  { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    .panel h2 { font-size: 1.5rem; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-dark); }
+    .panel h2 .mark { color: var(--crimson-lit); margin-right: 10px; }
+    .panel h3 { font-size: 1.1rem; color: var(--gold-soft); margin: 24px 0 10px; letter-spacing: 1px; }
+    .panel p { margin-bottom: 14px; }
+    .panel .epigraph { font-style: italic; color: var(--ice); font-size: 1.02rem; margin-bottom: 18px; }
+
+    .lede::first-letter { font-family: 'UnifrakturCook', serif; font-size: 3.6rem; float: left; line-height: .8; padding: 6px 12px 0 0; color: var(--crimson-lit); text-shadow: 0 0 14px var(--glow); }
+
+    strong { color: var(--gold-soft); }
+    em { color: var(--parchment); }
+    mark { background: var(--blood); color: #fff; padding: 1px 6px; border-radius: 2px; }
+    u { text-decoration: none; background: rgba(201, 164, 76, .16); padding: 0 4px; border-radius: 2px; }
+    abbr, dfn { color: var(--gold-soft); background: rgba(201, 164, 76, .16); padding: 0 5px; border-radius: 2px; text-decoration: none; cursor: help; font-style: normal; transition: background .2s; }
+    abbr:hover, dfn:hover { background: rgba(201, 164, 76, .34); }
+
+    blockquote { border-left: 3px solid var(--crimson); background: rgba(110, 10, 24, .12); padding: 16px 24px; margin: 20px 0; font-style: italic; font-size: 1.1rem; }
+    blockquote cite { display: block; margin-top: 6px; font-size: .9rem; color: var(--ash); font-style: normal; }
+
+    ul, ol { margin: 0 0 14px 26px; }
+    li { margin-bottom: 8px; }
+    ul li::marker { content: "\2756  "; color: var(--crimson-lit); }
+
+    code { font-family: 'Courier New', monospace; background: #0c0a10; color: var(--gold-soft); border: 1px solid var(--border-dark); padding: 1px 7px; border-radius: 3px; font-size: .82em; }
+    pre { background: #07060a; border: 1px solid var(--border-dark); border-left: 3px solid var(--crimson); border-radius: 4px; padding: 18px 20px; overflow-x: auto; box-shadow: inset 0 0 30px rgba(0,0,0,.6); }
+    pre code { background: none; border: none; color: var(--parchment); padding: 0; font-size: .9rem; }
+
+    /* ===================================================================
+       BLOCK CARDS
+    =================================================================== */
+    .block { border: 1px solid var(--crimson); border-radius: 4px; padding: 16px 20px; margin: 10px auto; max-width: 460px; background: linear-gradient(150deg, var(--stone-light), var(--crypt)); box-shadow: 0 0 18px rgba(156,16,36,.25), inset 0 0 20px rgba(0,0,0,.4); transition: transform .25s, box-shadow .25s; }
+    .block:hover { transform: translateY(-3px); box-shadow: 0 0 28px var(--glow), inset 0 0 20px rgba(0,0,0,.4); }
+    .block strong { color: var(--crimson-lit); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+    .link-arrow { text-align: center; color: var(--gold); font-size: 1.6rem; line-height: 1; }
+
+    /* ===================================================================
+       HOUSE CARDS  (coins as the Great Houses)
+    =================================================================== */
+    .houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-top: 14px; }
+    .house { border: 1px solid var(--border-dark); border-top: 3px solid var(--crimson); border-radius: 4px; padding: 20px; background: linear-gradient(165deg, var(--stone-light), var(--crypt)); text-align: center; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .house:hover { transform: translateY(-4px); border-color: var(--crimson); box-shadow: 0 0 24px var(--glow); }
+    .house .sig { font-size: 2.6rem; color: var(--gold); text-shadow: 0 0 16px var(--glow); }
+    .house h4 { color: var(--gold-soft); font-size: 1.05rem; margin: 8px 0 2px; }
+    .house .house-words { font-style: italic; color: var(--ice); font-size: .9rem; margin-bottom: 8px; }
+    .house small { display: block; color: var(--ash); }
+
+    /* ===================================================================
+       TWO-COLUMN COMPARE (PoW vs PoS)
+    =================================================================== */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+    .compare > div { border: 1px solid var(--border-dark); border-radius: 4px; padding: 20px; background: var(--crypt); }
+    .compare h4 { color: var(--crimson-lit); font-size: 1rem; margin-bottom: 10px; border-bottom: 1px solid var(--border-dark); padding-bottom: 8px; }
+    .compare ul { margin-left: 20px; }
+
+    /* ===================================================================
+       TABLE
+    =================================================================== */
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .95rem; }
+    caption { font-style: italic; color: var(--ash); padding-bottom: 10px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-dark); }
+    thead th { font-family: 'Cinzel', serif; font-size: .76rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); background: #0c0a10; border-bottom: 2px solid var(--crimson); }
+    tbody tr:hover { background: rgba(156, 16, 36, .08); }
+    del { color: var(--ash); }
+    ins { color: var(--gold-soft); text-decoration: none; }
+    tfoot td { color: var(--ash); font-style: italic; border: none; }
+
+    /* ===================================================================
+       GLOSSARY (description list)
+    =================================================================== */
+    dl.glossary { margin-top: 10px; }
+    dl.glossary dt { font-family: 'Cinzel', serif; color: var(--gold-soft); letter-spacing: 1px; margin-top: 16px; }
+    dl.glossary dt::before { content: "\10013\00a0\00a0"; color: var(--crimson-lit); }
+    dl.glossary dd { margin: 2px 0 0 26px; color: var(--parchment); }
+
+    /* ===================================================================
+       PROGRESS
+    =================================================================== */
+    .progress-wrap { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+    progress { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; border: 1px solid var(--border-dark); background: #07060a; border-radius: 2px; }
+    progress::-webkit-progress-bar { background: #07060a; }
+    progress::-webkit-progress-value { background: linear-gradient(90deg, var(--blood), var(--crimson-lit)); box-shadow: 0 0 12px var(--glow); }
+    progress::-moz-progress-bar { background: linear-gradient(90deg, var(--blood), var(--crimson-lit)); }
+
+    /* ===================================================================
+       DETAILS / FAQ
+    =================================================================== */
+    details { border: 1px solid var(--border-dark); border-radius: 4px; background: var(--crypt); margin-bottom: 12px; padding: 0 20px; transition: border-color .25s; }
+    details[open] { border-color: var(--crimson); }
+    summary { cursor: pointer; font-family: 'Cinzel', serif; font-size: .95rem; letter-spacing: 1px; color: var(--gold-soft); padding: 14px 0; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "\271D"; color: var(--crimson-lit); margin-right: 12px; }
+    details[open] summary::before { content: "\2720"; }
+    details p { padding-bottom: 16px; }
+
+    /* ===================================================================
+       FORM
+    =================================================================== */
+    form p { margin-bottom: 18px; }
+    label { display: inline-block; font-family: 'Cinzel', serif; font-size: .76rem; letter-spacing: 1px; text-transform: uppercase; color: var(--ash); margin-bottom: 6px; }
+    input[type="text"], input[type="email"], select, textarea { width: 100%; font-family: 'EB Garamond', serif; font-size: 1rem; padding: 10px 12px; color: var(--parchment); background: #07060a; border: 1px solid var(--border-dark); border-radius: 3px; transition: border-color .25s, box-shadow .25s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--crimson); box-shadow: 0 0 12px var(--glow); }
+    input[type="radio"], input[type="checkbox"] { accent-color: var(--crimson); width: auto; margin-right: 6px; }
+    input[type="radio"] + label, input[type="checkbox"] + label { text-transform: none; letter-spacing: 0; color: var(--parchment); font-family: 'EB Garamond', serif; font-size: 1rem; margin-right: 18px; }
+    button { font-family: 'Cinzel', serif; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--parchment); background: linear-gradient(180deg, var(--crimson), var(--blood)); border: 1px solid var(--crimson-lit); padding: 12px 26px; border-radius: 3px; cursor: pointer; transition: box-shadow .25s, transform .15s; }
+    button:hover { box-shadow: 0 0 20px var(--glow); transform: translateY(-1px); }
+    button[type="reset"] { background: transparent; color: var(--ash); border-color: var(--border-dark); }
+    button[type="reset"]:hover { color: var(--parchment); box-shadow: none; }
+
+    /* ===================================================================
+       SIDEBAR
+    =================================================================== */
+    aside .panel { padding: 26px; }
+    aside h3 { color: var(--gold); font-size: 1rem; margin-top: 0; border-bottom: 1px solid var(--border-dark); padding-bottom: 10px; }
+    aside h3.spaced { margin-top: 26px; }
+    aside h3 + ul, aside h3 + p { margin-top: 12px; }
+    .sigil { display: block; margin: 14px auto 4px; text-align: center; font-size: 4rem; color: var(--crimson-lit); text-shadow: 0 0 22px var(--glow); line-height: 1; }
+    .sigil-caption { text-align: center; font-style: italic; color: var(--ash); font-size: .85rem; }
+
+    hr.section-break { border: none; height: 1px; background: linear-gradient(90deg, transparent, var(--border-dark), transparent); margin: 22px 0; }
+    small { color: var(--ash); }
+
+    /* ===================================================================
+       FOOTER
+    =================================================================== */
+    footer { text-align: center; padding: 50px 24px; border-top: 2px solid var(--border-dark); background: linear-gradient(0deg, var(--crypt), var(--ink-black)); color: var(--ash); }
+    footer .crest { color: var(--crimson-lit); font-size: 1.6rem; text-shadow: 0 0 14px var(--glow); }
+    footer address { font-style: normal; margin-top: 10px; }
+    .totop { display: inline-block; margin-top: 8px; font-family: 'Cinzel', serif; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ===================================================================
+       RESPONSIVE
+    =================================================================== */
+    @media (max-width: 760px) {
+      body { font-size: 17px; }
+      .panel { padding: 24px 22px; }
+      nav a { padding: 6px 11px; }
+      .compare { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================ BANNER ============================ -->
+  <header class="banner" id="top">
+    <div class="crest">&#10013;</div>
+    <h1>A Song of Chains &amp; Ledgers</h1>
+    <p class="subtitle">A maester&rsquo;s grimoire of Blockchain &amp; Web3 &mdash; the unbreakable ledgers upon which the Seven Kingdoms of crypto are built.</p>
+    <p class="words">&laquo; Decentralization is Coming &raquo;</p>
+    <hr class="rule">
+  </header>
+
+  <!-- ============================ NAV ============================ -->
+  <nav>
+    <a href="#intro">The Ledger</a>
+    <a href="#how">The Rite</a>
+    <a href="#chain">The Chain</a>
+    <a href="#web3">Web3</a>
+    <a href="#contracts">Contracts</a>
+    <a href="#consensus">Consensus</a>
+    <a href="#wallets">Wallets</a>
+    <a href="#defi">DeFi &amp; NFTs</a>
+    <a href="#dao">The DAO</a>
+    <a href="#houses">The Houses</a>
+    <a href="#glossary">Lexicon</a>
+    <a href="#join">The Oath</a>
+  </nav>
+
+  <!-- ============================ LAYOUT ============================ -->
+  <div class="layout">
+
+    <!-- ===================== MAIN ===================== -->
+    <main>
+
+      <!-- intro -->
+      <section class="panel" id="intro">
+        <h2><span class="mark">&#10013;</span> What is Blockchain?</h2>
+        <p class="lede">
+          <strong>Blockchain</strong> is a <mark>digital ledger</mark> recorded across many machines at once.
+          Once a deed is sealed within a block, it is near impossible to alter &mdash; rendering the record
+          <em>secure</em>, <u>transparent</u>, and bound for all time, like names written in the great books of the Citadel.
+        </p>
+        <blockquote>
+          &ldquo;The blockchain is an incorruptible digital ledger of economic transactions.&rdquo;
+          <cite>&mdash; Don &amp; Alex Tapscott</cite>
+        </blockquote>
+        <p>Its three sacred vows (as water is forever H<sub>2</sub>O, its strength may reach 2<sup>256</sup>):</p>
+        <ul>
+          <li><strong>Decentralized</strong> &ndash; no single king rules the realm</li>
+          <li><strong>Immutable</strong> &ndash; the past cannot be unwritten, as Valyrian steel cannot be unforged</li>
+          <li><strong>Transparent</strong> &ndash; every smallfolk may bear witness to the ledger</li>
+        </ul>
+      </section>
+
+      <!-- how it works -->
+      <section class="panel" id="how">
+        <h2><span class="mark">&#10013;</span> How the Rite is Performed</h2>
+        <p class="epigraph">&ldquo;A raven is sent. The maesters confirm. The deed is bound.&rdquo;</p>
+        <ol>
+          <li>A soul requests a <abbr title="A transfer of value">transaction</abbr> &mdash; a raven takes flight.</li>
+          <li>The request is carried to a network of machines (<dfn title="Computers on the network that store and verify the entire ledger">nodes</dfn>), the maesters of the realm.</li>
+          <li>The nodes verify the deed through <code>cryptography</code>, sealing it with wax and sigil.</li>
+          <li>The blessed transaction joins others to forge a new <strong>block</strong>.</li>
+          <li>The block is chained to all that came before &mdash; forevermore.</li>
+        </ol>
+        <h3>A Block, Inscribed</h3>
+        <pre><code>{
+  "index": 1,
+  "timestamp": "2026-06-23",
+  "data": "Riya sends 5 BTC to Aman",
+  "previousHash": "0000a1b2",
+  "hash": "0000f9e8"
+}</code></pre>
+      </section>
+
+      <!-- the chain -->
+      <section class="panel" id="chain">
+        <h2><span class="mark">&#10013;</span> The Chain of Blocks</h2>
+        <p>Each block is shackled to the one before it through its <code>previousHash</code> &mdash; an unbroken line of succession:</p>
+
+        <div class="block">
+          <strong>Block I &mdash; Genesis</strong><br>
+          Data: <code>The first block ever forged</code><br>
+          Hash: <code>0000aaa</code>
+        </div>
+        <div class="link-arrow">&#10015;</div>
+        <div class="block">
+          <strong>Block II</strong><br>
+          Data: <code>Riya &rarr; Aman : 5 BTC</code><br>
+          Prev: <code>0000aaa</code> &middot; Hash: <code>0000bbb</code>
+        </div>
+        <div class="link-arrow">&#10015;</div>
+        <div class="block">
+          <strong>Block III</strong><br>
+          Data: <code>Aman &rarr; Sara : 2 ETH</code><br>
+          Prev: <code>0000bbb</code> &middot; Hash: <code>0000ccc</code>
+        </div>
+
+        <hr class="section-break">
+        <p><small>Should any traitor tamper with Block II, its hash is corrupted &mdash; severing the bond to Block III, and the whole realm sees the betrayal at once. Thus the chain stands tamper-proof, guarded like the Wall.</small></p>
+      </section>
+
+      <!-- web3 -->
+      <section class="panel" id="web3">
+        <h2><span class="mark">&#10013;</span> The Three Ages &mdash; What is Web3?</h2>
+        <p class="epigraph">&ldquo;The realm has known three ages of the web, each wresting power back toward the people.&rdquo;</p>
+        <p><strong>Web3</strong> is the next age of the internet, built on blockchains, where users own their data, their coin, and their identity &mdash; no longer mere smallfolk beholden to great lords.</p>
+        <table>
+          <caption>The succession of the web</caption>
+          <thead>
+            <tr><th>Age</th><th>Name</th><th>Power lay with&hellip;</th><th>You could&hellip;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Web1</td><td>The Read Age</td><td>The few who wrote</td><td>Only read static pages</td></tr>
+            <tr><td>Web2</td><td>The Read &amp; Write Age</td><td>Great platforms (the lords)</td><td>Post, but they owned it</td></tr>
+            <tr><td>Web3</td><td>The Read, Write &amp; <ins>Own</ins> Age</td><td><strong>You</strong> &mdash; the people</td><td>Own your data &amp; assets</td></tr>
+          </tbody>
+        </table>
+        <h3>Pillars of the Web3 Realm</h3>
+        <ul>
+          <li><strong>Decentralization</strong> &ndash; no central throne controls it</li>
+          <li><strong>Ownership</strong> &ndash; your keys, your kingdom</li>
+          <li><strong>Permissionless</strong> &ndash; any soul may join, none need ask leave</li>
+          <li><strong>Trustless</strong> &ndash; the code keeps its word, no maester need be trusted</li>
+        </ul>
+      </section>
+
+      <!-- smart contracts -->
+      <section class="panel" id="contracts">
+        <h2><span class="mark">&#10013;</span> Smart Contracts &mdash; Pacts of Code</h2>
+        <p>A <strong>smart contract</strong> is a pact written in code that enforces itself. When the agreed terms are met, it executes &mdash; no lord, no court, no broken vow. <em>The code is law.</em></p>
+        <p>They power nearly all of Web3: lending, trading, games, and the minting of treasures. Most are forged upon <strong>Ethereum</strong> in a tongue called <dfn title="The main programming language used to write Ethereum smart contracts">Solidity</dfn>.</p>
+        <h3>A Simple Pact, Inscribed</h3>
+        <pre><code>// A vow that pays the heir once winter comes
+contract Inheritance {
+    address public heir;
+    bool public winterHasCome = false;
+
+    function claim() public {
+        require(winterHasCome, "Winter is not yet here");
+        payable(heir).transfer(address(this).balance);
+    }
+}</code></pre>
+        <p><small>Once deployed, a contract cannot be quietly changed &mdash; its words are bound to the chain, witnessed by all.</small></p>
+      </section>
+
+      <!-- consensus -->
+      <section class="panel" id="consensus">
+        <h2><span class="mark">&#10013;</span> Consensus &mdash; Choosing the Truth</h2>
+        <p class="epigraph">&ldquo;When there is no king, how do ten thousand maesters agree on what is true?&rdquo;</p>
+        <p>A <strong>consensus mechanism</strong> is the law by which a leaderless network agrees on the one true ledger. Two great Houses rule this art:</p>
+        <div class="compare">
+          <div>
+            <h4>&#9876; Proof of Work</h4>
+            <p><small>The way of toil &mdash; House Bitcoin</small></p>
+            <ul>
+              <li>Miners burn vast <strong>energy</strong> solving puzzles</li>
+              <li>The first to solve forges the block</li>
+              <li>Fiercely secure, but hungry as a dragon</li>
+            </ul>
+          </div>
+          <div>
+            <h4>&#9819; Proof of Stake</h4>
+            <p><small>The way of bond &mdash; House Ethereum</small></p>
+            <ul>
+              <li>Validators <strong>stake</strong> their coin as collateral</li>
+              <li>Chosen to forge blocks; cheats lose their stake</li>
+              <li>Far greener, swifter, and cheaper</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top:16px;"><small>Other rites exist too &mdash; Proof of History, Proof of Authority &mdash; each a different oath to keep the realm honest.</small></p>
+      </section>
+
+      <!-- wallets -->
+      <section class="panel" id="wallets">
+        <h2><span class="mark">&#10013;</span> Wallets &amp; Keys &mdash; Guard Them Well</h2>
+        <p>A <strong>crypto wallet</strong> holds not coins, but <em>keys</em> &mdash; the proof that the coin upon the chain is yours to command.</p>
+        <ul>
+          <li><strong>Public key / address</strong> &ndash; like the name on your banner; share it freely so others may send to you.</li>
+          <li><strong>Private key</strong> &ndash; the words of your House. <mark>Never reveal them.</mark> Whoever holds them holds your fortune.</li>
+          <li><strong>Seed phrase</strong> &ndash; twelve sacred words that can restore your whole vault. Guard them as you would your life.</li>
+        </ul>
+        <blockquote>&ldquo;Not your keys, not your coin.&rdquo;<cite>&mdash; an old saying of the realm</cite></blockquote>
+        <p><small>Wallets come in two forms: <strong>hot</strong> (online, swift but exposed) and <strong>cold</strong> (offline hardware, slow but safe as a vault beneath Casterly Rock).</small></p>
+      </section>
+
+      <!-- defi & nfts -->
+      <section class="panel" id="defi">
+        <h2><span class="mark">&#10013;</span> DeFi &amp; NFTs &mdash; Treasures of the Realm</h2>
+        <h3>DeFi &mdash; Decentralized Finance</h3>
+        <p><strong>DeFi</strong> rebuilds the banks, lenders, and exchanges of old as open code &mdash; no gatekeeper, open to any soul with a wallet. Lend, borrow, trade, and earn yield, all without a single counting-house.</p>
+        <h3>NFTs &mdash; Non-Fungible Tokens</h3>
+        <p>An <strong>NFT</strong> is a one-of-a-kind token proving ownership of a unique thing &mdash; art, music, a deed, a name. Where one BTC is the same as any other (fungible), each NFT is singular, like the Iron Throne itself.</p>
+        <table>
+          <caption>Fungible vs. Non-Fungible</caption>
+          <thead><tr><th>Trait</th><th>Fungible (BTC, ETH)</th><th>Non-Fungible (NFT)</th></tr></thead>
+          <tbody>
+            <tr><td>Interchangeable?</td><td><ins>Yes</ins> &mdash; one equals another</td><td><del>No</del> &mdash; each is unique</td></tr>
+            <tr><td>Example</td><td>A gold dragon coin</td><td>A named Valyrian blade</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- dao -->
+      <section class="panel" id="dao">
+        <h2><span class="mark">&#10013;</span> The DAO &mdash; A Council Without a King</h2>
+        <p>A <strong>DAO</strong> (Decentralized Autonomous Organization) is a guild ruled by its members through code, not by a single lord. Holders of the guild&rsquo;s token vote upon every decree, and the smart contracts carry out the verdict.</p>
+        <ul>
+          <li>Rules are written openly in <strong>smart contracts</strong></li>
+          <li>Members <strong>vote</strong> with tokens &mdash; one need not bend the knee</li>
+          <li>The treasury is held by the collective, not one hand</li>
+        </ul>
+        <p class="epigraph">&ldquo;A council of equals, where the code is the only crown.&rdquo;</p>
+      </section>
+
+      <!-- coins / houses -->
+      <section class="panel" id="houses">
+        <h2><span class="mark">&#10013;</span> The Great Houses of Crypto</h2>
+        <div class="houses">
+          <div class="house">
+            <div class="sig">&#9813;</div>
+            <h4>House Bitcoin</h4>
+            <p class="house-words">&ldquo;The First and the Eternal&rdquo;</p>
+            <small>BTC &middot; born 2009</small>
+            <small>Digital gold of the realm</small>
+          </div>
+          <div class="house">
+            <div class="sig">&#9830;</div>
+            <h4>House Ethereum</h4>
+            <p class="house-words">&ldquo;Code is Law&rdquo;</p>
+            <small>ETH &middot; born 2015</small>
+            <small>Forge of smart contracts</small>
+          </div>
+          <div class="house">
+            <div class="sig">&#10022;</div>
+            <h4>House Solana</h4>
+            <p class="house-words">&ldquo;Swift as the Wind&rdquo;</p>
+            <small>SOL &middot; born 2020</small>
+            <small>Speed above all</small>
+          </div>
+        </div>
+
+        <h3>Ledger of Coin</h3>
+        <table>
+          <caption>Treasuries of the great currencies (illustrative omens, not real prices)</caption>
+          <thead>
+            <tr><th>Coin</th><th>Symbol</th><th>Summoned</th><th>Old Price</th><th>New Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bitcoin</td><td>BTC</td><td>2009</td><td><del>$30,000</del></td><td><ins>$65,000</ins></td></tr>
+            <tr><td>Ethereum</td><td>ETH</td><td>2015</td><td><del>$1,800</del></td><td><ins>$3,500</ins></td></tr>
+            <tr><td>Solana</td><td>SOL</td><td>2020</td><td><del>$90</del></td><td><ins>$150</ins></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="5">Prices are mere illustrations, not real-time omens.</td></tr></tfoot>
+        </table>
+
+        <h3>The Spread of the Faith</h3>
+        <div class="progress-wrap">
+          <label for="adopt">Global adoption</label>
+          <progress id="adopt" value="42" max="100"></progress>
+          <span>42%</span>
+        </div>
+      </section>
+
+      <!-- glossary -->
+      <section class="panel" id="glossary">
+        <h2><span class="mark">&#10013;</span> A Lexicon for the Initiate</h2>
+        <dl class="glossary">
+          <dt>Gas</dt>
+          <dd>The fee paid to have the network forge your transaction &mdash; coin for the maesters&rsquo; labour.</dd>
+          <dt>Mining</dt>
+          <dd>Burning energy to solve puzzles and earn the right to forge a block (Proof of Work).</dd>
+          <dt>Staking</dt>
+          <dd>Locking coin as collateral to help secure the chain and earn reward (Proof of Stake).</dd>
+          <dt>Hash</dt>
+          <dd>A unique fingerprint of data; change one letter and the whole fingerprint changes.</dd>
+          <dt>dApp</dt>
+          <dd>A decentralized application that runs on smart contracts rather than one lord&rsquo;s server.</dd>
+          <dt>Gwei</dt>
+          <dd>A tiny denomination of Ether, oft used to measure gas &mdash; the copper to ETH&rsquo;s gold.</dd>
+          <dt>Bridge</dt>
+          <dd>A passage that carries assets from one chain to another, like a ship across the Narrow Sea.</dd>
+        </dl>
+      </section>
+
+      <!-- faq -->
+      <section class="panel">
+        <h2><span class="mark">&#10013;</span> Whispers in the Crypt &mdash; FAQ</h2>
+        <details>
+          <summary>Is blockchain only for cryptocurrency?</summary>
+          <p>Nay. It also serves supply chains, healing-houses, the casting of votes, land deeds, and far more.</p>
+        </details>
+        <details>
+          <summary>Can a blockchain be breached?</summary>
+          <p>It is fiercely difficult, for the ledger is scattered across thousands of machines. To rewrite it, a traitor would need to overpower more than half the realm at once.</p>
+        </details>
+        <details>
+          <summary>Is crypto the same as blockchain?</summary>
+          <p>No. Blockchain is the ledger &mdash; the parchment and the law. Cryptocurrency is but one thing written upon it.</p>
+        </details>
+        <details>
+          <summary>What is a &ldquo;51% attack&rdquo;?</summary>
+          <p>If a single force seizes more than half the network&rsquo;s power, they may rewrite recent history. The larger the realm, the costlier such treachery &mdash; and thus the safer the chain.</p>
+        </details>
+      </section>
+
+      <!-- form -->
+      <section class="panel" id="join">
+        <h2><span class="mark">&#10013;</span> Swear the Oath</h2>
+        <form>
+          <p><label for="name">Thy Name</label><input type="text" id="name" name="name" placeholder="Enter your name" required></p>
+          <p><label for="email">Thy Raven&rsquo;s Address</label><input type="email" id="email" name="email" placeholder="you@email.com" required></p>
+          <p>
+            <label for="coin">Coin of Allegiance</label>
+            <select id="coin" name="coin">
+              <option>Bitcoin</option>
+              <option>Ethereum</option>
+              <option>Solana</option>
+              <option>Other</option>
+            </select>
+          </p>
+          <p>
+            <label>Experience Level</label><br>
+            <input type="radio" id="beg" name="level"><label for="beg">Beginner</label>
+            <input type="radio" id="pro" name="level"><label for="pro">Expert</label>
+          </p>
+          <p><label for="msg">Why dost thou seek the chain?</label><textarea id="msg" name="msg" rows="3" placeholder="Inscribe thy reason..."></textarea></p>
+          <p><input type="checkbox" id="agree"><label for="agree">I bind myself to the covenant of decentralization.</label></p>
+          <button type="submit">Seal the Oath</button>
+          <button type="reset">Recant</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside>
+      <section class="panel">
+        <h3>Forbidden Lore</h3>
+        <ul>
+          <li>The first block is the <strong>Genesis Block</strong></li>
+          <li>Bitcoin&rsquo;s phantom creator: <strong>Satoshi Nakamoto</strong>, a name none have unmasked</li>
+          <li>Ethereum&rsquo;s boy-king: <strong>Vitalik Buterin</strong></li>
+          <li>Smart contracts are conjured upon <strong>Ethereum</strong></li>
+          <li>Bitcoin&rsquo;s supply is capped at <strong>21 million</strong> &mdash; no more shall ever be minted</li>
+        </ul>
+
+        <h3 class="spaced">Words of the Houses</h3>
+        <ul>
+          <li><em>&ldquo;Decentralization is Coming&rdquo;</em></li>
+          <li><em>&ldquo;Not your keys, not your coin&rdquo;</em></li>
+          <li><em>&ldquo;Code is Law&rdquo;</em></li>
+        </ul>
+
+        <h3 class="spaced">Tomes Beyond</h3>
+        <p>
+          <a href="https://bitcoin.org" target="_blank" rel="noopener">&#10013; Bitcoin.org</a><br>
+          <a href="https://ethereum.org" target="_blank" rel="noopener">&#10013; Ethereum.org</a><br>
+          <a href="https://solana.com" target="_blank" rel="noopener">&#10013; Solana.com</a>
+        </p>
+
+        <h3 class="spaced">The Sigil</h3>
+        <span class="sigil">&#9883;</span>
+        <p class="sigil-caption">Mark of the Decentralized Order</p>
+
+        <hr class="section-break">
+        <p style="text-align:center;"><a class="totop" href="#top">&#8593; Return Above</a></p>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer>
+    <div class="crest">&#10013;</div>
+    <p>&copy; 2026 A Song of Chains &amp; Ledgers &middot; Bound in pure <abbr title="HyperText Markup Language">HTML</abbr> &amp; <abbr title="Cascading Style Sheets">CSS</abbr></p>
+    <p class="words" style="color:var(--ash); letter-spacing:3px;">&laquo; The Code is the Only Crown &raquo;</p>
+    <address>Send thy ravens to <a href="mailto:info@blockchainworld.com">info@blockchainworld.com</a></address>
+  </footer>
+
+</body>
+</html>
