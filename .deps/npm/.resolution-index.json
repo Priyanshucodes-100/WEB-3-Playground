@@ -489,5 +489,13 @@
         "file": "solidity practice/Shadowing_inheritance.sol"
       }
     }
+  },
+  "solidity practice/ABI encoded.sol": {
+    "__sources__": {
+      "solidity practice/ABI encoded.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.3;\r\n\r\ninterface IERC20{\r\n    function transfer(address, uint)external;\r\n}\r\n\r\ncontract Token{\r\n    function transfer(address,uint )external{}\r\n}\r\n\r\ncontract Abiencoded{\r\n    function test(address _contract, bytes calldata data)external{\r\n        (bool ok, ) = _contract.call(data);\r\n        require(ok, \"call failed\");\r\n    }\r\n\r\n    function encodewithsignature(address to, uint amount)\r\n    external \r\n    pure \r\n    returns(bytes memory)\r\n\r\n    \r\n    {\r\n        return abi.encodeWithSignature(\"transfer(address, uint256\", to, amount);\r\n    }\r\n\r\n    function encodewithselector(address to, uint amount)\r\n\r\n    external \r\n    pure \r\n    returns(bytes memory)\r\n    {\r\n        return abi.encodeWithSelector(IERC20.transfer.selector, to, amount);\r\n    } \r\n\r\n    function encodecall(address to, uint amount)external pure returns(bytes memory)\r\n    {\r\n        return abi.encodeCall(IERC20.transfer, (to, amount));\r\n    }\r\n}",
+        "file": "solidity practice/ABI encoded.sol"
+      }
+    }
   }
 }
