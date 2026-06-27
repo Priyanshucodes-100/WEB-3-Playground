@@ -1,13 +1,13 @@
 import { ReactNode } from "react";
 import styles from "../styles/Grimoire.module.css";
 
-interface PanelProps {
+type PanelProps = {
   id?: string;
   title: string;
   children: ReactNode;
-}
+};
 
-/** A reusable gothic panel with a flickering cross mark before its title. */
+// little wrapper so every section looks the same without copy-pasting markup
 export default function Panel({ id, title, children }: PanelProps) {
   return (
     <section id={id} className={styles.panel}>

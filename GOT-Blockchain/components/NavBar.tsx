@@ -1,22 +1,21 @@
 import styles from "../styles/Grimoire.module.css";
 import { NavSection } from "../data/sections";
 
-interface NavBarProps {
+type Props = {
   sections: NavSection[];
   activeId: string;
-}
+};
 
-/** Sticky navigation. The tab matching `activeId` gets the active style. */
-export default function NavBar({ sections, activeId }: NavBarProps) {
+export default function NavBar({ sections, activeId }: Props) {
   return (
     <nav className={styles.nav}>
-      {sections.map((section) => (
+      {sections.map((s) => (
         <a
-          key={section.id}
-          href={`#${section.id}`}
-          className={activeId === section.id ? styles.active : undefined}
+          key={s.id}
+          href={`#${s.id}`}
+          className={s.id === activeId ? styles.active : undefined}
         >
-          {section.label}
+          {s.label}
         </a>
       ))}
     </nav>

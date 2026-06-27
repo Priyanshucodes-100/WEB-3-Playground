@@ -1,8 +1,7 @@
-import { CSSProperties } from "react";
 import styles from "../styles/Grimoire.module.css";
 
-// Each ember: where it starts and how long/late it drifts upward.
-const embers: { left: string; duration: string; delay: string }[] = [
+// each ember: where it starts and how long / how late it floats up
+const embers = [
   { left: "6%", duration: "9s", delay: "0s" },
   { left: "16%", duration: "11s", delay: "2s" },
   { left: "27%", duration: "8s", delay: "4s" },
@@ -14,21 +13,19 @@ const embers: { left: string; duration: string; delay: string }[] = [
   { left: "92%", duration: "11s", delay: "4.5s" },
 ];
 
-/** Drifting fog, a breathing vignette, and rising embers. */
+// fog + the dark vignette + the little floating embers
 export default function Atmosphere() {
   return (
     <>
       <div className={styles.fog} aria-hidden="true" />
       <div className={styles.vignette} aria-hidden="true" />
       <div className={styles.embers} aria-hidden="true">
-        {embers.map((e, i) => {
-          const style: CSSProperties = {
-            left: e.left,
-            animationDuration: e.duration,
-            animationDelay: e.delay,
-          };
-          return <span key={i} style={style} />;
-        })}
+        {embers.map((e, i) => (
+          <span
+            key={i}
+            style={{ left: e.left, animationDuration: e.duration, animationDelay: e.delay }}
+          />
+        ))}
       </div>
     </>
   );

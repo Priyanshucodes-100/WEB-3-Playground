@@ -10,7 +10,7 @@ import Explainer from "../components/Explainer";
 import ForgeDemo from "../components/ForgeDemo";
 
 export default function Home() {
-  // Memoized so the scrollspy effect doesn't re-run every render.
+  // grab the ids once so the scrollspy hook isn't re-run on every render
   const ids = useMemo(() => navSections.map((s) => s.id), []);
   const activeId = useScrollSpy(ids);
 

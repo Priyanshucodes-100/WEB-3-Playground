@@ -1,16 +1,17 @@
-import { useState, ChangeEvent } from "react";
+import { useState } from "react";
 import styles from "../styles/Grimoire.module.css";
 
-// A typed Block — the heart of a blockchain.
-interface Block {
+// one block in the chain
+type Block = {
   index: number;
   data: string;
   prevHash: string;
   hash: string;
-}
+};
 
-// A tiny demo "hash" (not real cryptography) — typed input and output.
-function forgeHash(input: string): string {
+// not real crypto - just turns some text into a short hex string so the
+// demo has something hash-looking to show
+function forgeHash(input: string) {
   let h = 0;
   for (let i = 0; i < input.length; i++) {
     h = (Math.imul(31, h) + input.charCodeAt(i)) | 0;
@@ -18,24 +19,20 @@ function forgeHash(input: string): string {
   return "0000" + (h >>> 0).toString(16).padStart(8, "0").slice(0, 6);
 }
 
-/** Interactive React + TypeScript demo: forge blocks and watch the chain grow. */
 export default function ForgeDemo() {
   const [chain, setChain] = useState<Block[]>([]);
-  const [text, setText] = useState<string>("");
+  const [text, setText] = useState("");
 
-  const mine = (): void => {
-    const data: string = text.trim() || (chain.length === 0 ? "The Genesis Block" : "");
+  function mine() {
+    const data = text.trim() || (chain.length === 0 ? "The Genesis Block" : "");
     if (!data) return;
-    const index: number = chain.length + 1;
-    const prevHash: string = chain.length ? chain[chain.length - 1].hash : "0000000";
-    const hash: string = forgeHash(String(index) + data + prevHash);
-    setChain([...chain, { index, data, prevHash, hash }]);
+
+    const index = chain.length + 1;
+    const prevHash = chain.length ? chain[chain.length - 1].hash : "0000000";
+
+    setChain([...chain, { index, data, prevHash, hash: forgeHash(index + data + prevHash) }]);
     setText("");
-  };
-
-  const reset = (): void => setChain([]);
-
-  const onChange = (e: ChangeEvent<HTMLInputElement>): void => setText(e.target.value);
+  }
 
   return (
     <div>
@@ -46,14 +43,14 @@ export default function ForgeDemo() {
           type="text"
           value={text}
           placeholder="e.g. Riya sends 5 BTC to Aman"
-          onChange={onChange}
+          onChange={(e) => setText(e.target.value)}
         />
       </p>
       <p>
         <button type="button" onClick={mine}>
           &#10013; Forge Block
         </button>{" "}
-        <button type="reset" onClick={reset}>
+        <button type="reset" onClick={() => setChain([])}>
           Burn the Chain
         </button>
       </p>
@@ -72,7 +69,7 @@ export default function ForgeDemo() {
 
       {chain.map((b, i) => (
         <div key={b.index}>
-          {i > 0 ? <div className={styles.linkArrow}>&#10015;</div> : null}
+          {i > 0 && <div className={styles.linkArrow}>&#10015;</div>}
           <div className={styles.block}>
             <strong>
               Block {b.index}

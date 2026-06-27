@@ -1,8 +1,7 @@
-import { CSSProperties } from "react";
 import styles from "../styles/Grimoire.module.css";
 
-// Pulse-rings for each validating node, staggered so they shimmer in turn.
-const nodes: { cx: number; cy: number; delay: string }[] = [
+// the validating nodes - each ring pulses a bit after the last one
+const nodes = [
   { cx: 360, cy: 120, delay: "0s" },
   { cx: 440, cy: 120, delay: "0.4s" },
   { cx: 400, cy: 160, delay: "0.8s" },
@@ -10,7 +9,8 @@ const nodes: { cx: number; cy: number; delay: string }[] = [
   { cx: 438, cy: 185, delay: "1.6s" },
 ];
 
-/** An original animated SVG diagram of how a transaction becomes a block. */
+// little animated diagram: a coin flies to the nodes, gets verified,
+// then a new block drops onto the chain. loops forever.
 export default function Explainer() {
   return (
     <div className={styles.explainer}>
@@ -52,15 +52,19 @@ export default function Explainer() {
         {/* node cluster */}
         <g>
           <circle cx="400" cy="150" r="60" fill="url(#exGlow)" />
-          {nodes.map((n, i) => {
-            const ringStyle: CSSProperties = { animationDelay: n.delay };
-            return (
-              <g key={i} className={styles.ecNode}>
-                <circle cx={n.cx} cy={n.cy} r={12} fill="#1d8a57" stroke="#3ad98a" strokeWidth={2} />
-                <circle className={styles.ecRing} cx={n.cx} cy={n.cy} fill="none" stroke="#3ad98a" style={ringStyle} />
-              </g>
-            );
-          })}
+          {nodes.map((n, i) => (
+            <g key={i} className={styles.ecNode}>
+              <circle cx={n.cx} cy={n.cy} r={12} fill="#1d8a57" stroke="#3ad98a" strokeWidth={2} />
+              <circle
+                className={styles.ecRing}
+                cx={n.cx}
+                cy={n.cy}
+                fill="none"
+                stroke="#3ad98a"
+                style={{ animationDelay: n.delay }}
+              />
+            </g>
+          ))}
           <g stroke="#243329" strokeWidth={1}>
             <line x1="360" y1="120" x2="440" y2="120" />
             <line x1="360" y1="120" x2="400" y2="160" />

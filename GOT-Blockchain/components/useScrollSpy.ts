@@ -1,23 +1,19 @@
 import { useEffect, useState } from "react";
 
-/**
- * Custom React hook (TypeScript).
- * Watches the given section ids and returns the id of the one
- * currently in view — used to highlight the active nav tab.
- */
-export function useScrollSpy(ids: string[]): string {
-  const [activeId, setActiveId] = useState<string>(ids[0] ?? "");
+// keeps track of which section is currently on screen so the
+// nav can highlight the matching tab while you scroll
+export function useScrollSpy(ids: string[]) {
+  const [activeId, setActiveId] = useState(ids[0] ?? "");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }
       },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      // only count a section once it's roughly in the middle of the screen
+      { rootMargin: "-45% 0px -50% 0px" }
     );
 
     ids.forEach((id) => {

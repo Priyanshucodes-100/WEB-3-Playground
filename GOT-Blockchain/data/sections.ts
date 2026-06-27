@@ -1,5 +1,4 @@
-// A typed list of the navigation sections.
-// `NavSection` is a TypeScript interface describing each entry's shape.
+// the tabs that show up in the sticky nav at the top
 export interface NavSection {
   id: string;
   label: string;
